@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta http-equiv="X-Content-Type-Options" content="nosniff"/>
+<meta http-equiv="X-Frame-Options" content="DENY"/>
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<title>Login — eBay Titan AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 20px 40px;position:relative;z-index:1;}
+.auth-box{width:100%;max-width:450px;}
+.auth-logo-wrap{text-align:center;margin-bottom:28px;cursor:pointer;}
+.auth-logo-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#3b82f6);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px;box-shadow:0 0 28px rgba(124,58,237,.55);}
+.auth-card{padding:36px 36px 28px;border-radius:20px;}
+.auth-tabs{display:flex;gap:0;margin-bottom:26px;border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+.auth-tab{flex:1;padding:11px;background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:14px;font-weight:600;cursor:pointer;transition:all .25s;}
+.auth-tab.active{background:rgba(124,58,237,.2);color:var(--neon);}
+.auth-panel{display:none;flex-direction:column;gap:14px;}
+.auth-panel.active{display:flex;animation:fadeIn .25s ease;}
+.auth-field{display:flex;flex-direction:column;gap:6px;}
+.auth-field label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.03em;}
+.auth-input-wrap{position:relative;}
+.auth-input{
+  width:100%;background:rgba(10,10,24,.8);
+  border:1px solid var(--border);border-radius:10px;
+  color:var(--text);font-family:var(--font-b);font-size:14px;
+  padding:12px 16px;outline:none;
+  transition:border-color .3s,box-shadow .3s;
+}
+.auth-input:focus{border-color:var(--purple-l);box-shadow:0 0 0 3px rgba(124,58,237,.15);}
+.auth-input::placeholder{color:var(--muted);}
+.auth-input.has-toggle{padding-right:44px;}
+.eye-toggle{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;
+  color:var(--muted);font-size:15px;padding:2px;transition:color .2s;
+  line-height:1;
+}
+.eye-toggle:hover{color:var(--neon);}
+.pass-strength{font-size:11px;margin-top:3px;min-height:14px;transition:color .2s;}
+.auth-row{display:flex;justify-content:flex-end;margin-top:-4px;}
+.auth-link-btn{background:none;border:none;color:var(--neon);font-family:var(--font-b);font-size:13px;font-weight:600;cursor:pointer;transition:opacity .2s;padding:0;}
+.auth-link-btn:hover{opacity:.8;}
+.rate-bar{height:3px;border-radius:3px;background:rgba(124,58,237,.12);overflow:hidden;margin-top:-8px;}
+.rate-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#7c3aed,#ef4444);width:0%;transition:width .4s;}
+.auth-error{
+  display:none;background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.25);
+  border-radius:9px;padding:11px 14px;font-size:13px;color:#fca5a5;line-height:1.5;
+}
+.auth-error.show{display:block;animation:fadeIn .2s ease;}
+.auth-success{
+  display:none;background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.25);
+  border-radius:9px;padding:11px 14px;font-size:13px;color:#6ee7b7;line-height:1.5;
+}
+.auth-success.show{display:block;animation:fadeIn .2s ease;}
+.auth-switch{text-align:center;margin-top:16px;font-size:13px;color:var(--muted);}
+.auth-switch button{background:none;border:none;color:var(--neon);font-family:var(--font-b);font-size:13px;font-weight:600;cursor:pointer;}
+.terms-check{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--muted);cursor:pointer;}
+.terms-check input[type="checkbox"]{width:15px;height:15px;margin-top:1px;accent-color:#7c3aed;flex-shrink:0;}
+.btn-spinner{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite;margin-right:8px;vertical-align:middle;}
+/* Verify panel */
+.verify-panel{display:none;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:8px 0;}
+.verify-panel.active{display:flex;animation:fadeIn .3s ease;}
+.verify-icon-big{font-size:64px;margin-bottom:4px;}
+/* Forgot panel */
+.forgot-panel{display:none;flex-direction:column;gap:14px;}
+.forgot-panel.active{display:flex;animation:fadeIn .3s ease;}
+.back-btn{background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:0;transition:color .2s;}
+.back-btn:hover{color:var(--neon);}
+/* Security note */
+.security-note{margin-top:14px;padding:14px 16px;background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.14);border-radius:10px;}
+.security-note h5{font-size:10px;font-weight:800;font-family:var(--font-d);color:#67e8f9;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;}
+.security-note ul{list-style:none;display:flex;flex-direction:column;gap:5px;}
+.security-note li{font-size:11.5px;color:var(--muted);}
+.security-note li::before{content:"🔒 ";}
+/* Loading overlay */
+.auth-loading{
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:rgba(4,4,8,.85);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;flex-direction:column;gap:16px;
+}
+.auth-loading.show{display:flex;}
+.auth-loading-spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(124,58,237,.2);border-top-color:#7c3aed;animation:spin .7s linear infinite;}
+.auth-loading-text{font-size:14px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="orb-container" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<!-- Loading overlay (shown during auth state check) -->
+<div class="auth-loading" id="authLoading">
+  <div class="auth-loading-spinner"></div>
+  <div class="auth-loading-text">Checking session...</div>
+</div>
+
+<div class="auth-wrap" id="authWrap" style="display:none">
+  <div class="auth-box">
+
+    <!-- Logo -->
+    <div class="auth-logo-wrap" onclick="location.href='index.html'" role="link" tabindex="0">
+      <div class="auth-logo-icon">⚡</div>
+      <div style="font-family:var(--font-d);font-weight:800;font-size:20px;color:var(--text)">
+        EBAY <span class="neon-text">TITAN AI</span>
+      </div>
+    </div>
+
+    <!-- Main card -->
+    <div class="auth-card glass" id="mainCard">
+
+      <!-- Tabs -->
+      <div class="auth-tabs" role="tablist" id="authTabs">
+        <button class="auth-tab active" id="tabLogin" role="tab" data-panel="login">Sign In</button>
+        <button class="auth-tab" id="tabRegister" role="tab" data-panel="register">Create Account</button>
+      </div>
+
+      <!-- Banners -->
+      <div class="auth-error" id="authError" role="alert" aria-live="polite"></div>
+      <div class="auth-success" id="authSuccess" role="status" aria-live="polite"></div>
+
+      <!-- ── LOGIN PANEL ── -->
+      <div class="auth-panel active" id="loginPanel">
+        <div class="auth-field">
+          <label for="loginEmail">Email Address</label>
+          <input class="auth-input" type="email" id="loginEmail"
+            placeholder="your@email.com" autocomplete="email" maxlength="254" required/>
+        </div>
+        <div class="auth-field">
+          <label for="loginPass">Password</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input has-toggle" type="password" id="loginPass"
+              placeholder="Enter your password" autocomplete="current-password" maxlength="128" required/>
+            <button class="eye-toggle" type="button" data-target="loginPass" aria-label="Toggle password">👁</button>
+          </div>
+        </div>
+        <div class="auth-row">
+          <button class="auth-link-btn" id="forgotLink">Forgot password?</button>
+        </div>
+        <div class="rate-bar" id="rateBar"><div class="rate-fill" id="rateFill"></div></div>
+        <button class="btn-glow btn-block" id="loginBtn">Sign In →</button>
+        <div class="auth-switch">
+          Don't have an account?
+          <button onclick="switchPanel('register')">Create one →</button>
+        </div>
+      </div>
+
+      <!-- ── REGISTER PANEL ── -->
+      <div class="auth-panel" id="registerPanel">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="auth-field">
+            <label for="regFirst">First Name</label>
+            <input class="auth-input" type="text" id="regFirst"
+              placeholder="First" autocomplete="given-name" maxlength="60" required/>
+          </div>
+          <div class="auth-field">
+            <label for="regLast">Last Name</label>
+            <input class="auth-input" type="text" id="regLast"
+              placeholder="Last" autocomplete="family-name" maxlength="60"/>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="regEmail">Email Address</label>
+          <input class="auth-input" type="email" id="regEmail"
+            placeholder="your@email.com" autocomplete="email" maxlength="254" required/>
+        </div>
+        <div class="auth-field">
+          <label for="regPass">Password</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input has-toggle" type="password" id="regPass"
+              placeholder="Minimum 8 characters" autocomplete="new-password" maxlength="128" required/>
+            <button class="eye-toggle" type="button" data-target="regPass" aria-label="Toggle password">👁</button>
+          </div>
+          <div class="pass-strength" id="passStrength"></div>
+        </div>
+        <div class="auth-field">
+          <label for="regPass2">Confirm Password</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input has-toggle" type="password" id="regPass2"
+              placeholder="Repeat your password" autocomplete="new-password" maxlength="128" required/>
+            <button class="eye-toggle" type="button" data-target="regPass2" aria-label="Toggle password">👁</button>
+          </div>
+        </div>
+        <label class="terms-check">
+          <input type="checkbox" id="regTerms"/>
+          <span>I agree to the
+            <a href="terms.html" target="_blank" style="color:var(--neon)">Terms of Service</a>
+            and
+            <a href="privacy.html" target="_blank" style="color:var(--neon)">Privacy Policy</a>
+          </span>
+        </label>
+        <button class="btn-glow btn-block" id="registerBtn">Create Account →</button>
+        <div class="auth-switch">
+          Already have an account?
+          <button onclick="switchPanel('login')">Sign in →</button>
+        </div>
+      </div>
+
+      <!-- ── FORGOT PASSWORD PANEL ── -->
+      <div class="forgot-panel" id="forgotPanel">
+        <button class="back-btn" id="forgotBack">← Back to sign in</button>
+        <div>
+          <div class="section-badge" style="margin-bottom:10px">🔑 Password Reset</div>
+          <h3 style="font-family:var(--font-d);font-weight:800;font-size:21px;margin-bottom:6px">Reset your password</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.7">
+            Enter your email and Firebase will send you a reset link directly. No backend needed.
+          </p>
+        </div>
+        <div class="auth-field">
+          <label for="forgotEmail">Email Address</label>
+          <input class="auth-input" type="email" id="forgotEmail"
+            placeholder="your@email.com" autocomplete="email" maxlength="254"/>
+        </div>
+        <button class="btn-glow btn-block" id="forgotBtn">Send Reset Link →</button>
+      </div>
+
+      <!-- ── EMAIL VERIFY PANEL ── -->
+      <div class="verify-panel" id="verifyPanel">
+        <div class="verify-icon-big">📧</div>
+        <div class="section-badge">✉️ Verify Your Email</div>
+        <h3 style="font-family:var(--font-d);font-weight:800;font-size:22px">Check your inbox</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.75;max-width:340px">
+          We've sent a verification link to<br/>
+          <strong id="verifyEmailDisplay" style="color:var(--neon)"></strong>.<br/>
+          Click the link to activate your account.
+        </p>
+        <div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:12px 16px;font-size:12.5px;color:#fbbf24;text-align:left;width:100%">
+          ⏱ The link expires in 24 hours. Check your spam folder if it doesn't arrive.
+        </div>
+        <button class="btn-ghost" style="width:100%" id="resendVerifyBtn">📧 Resend verification email</button>
+        <button class="back-btn" onclick="switchPanel('login')">← Back to sign in</button>
+      </div>
+
+    </div><!-- /auth-card -->
+
+    <!-- Security note -->
+    <div class="security-note">
+      <h5>🔒 Security</h5>
+      <ul>
+        <li>Passwords managed by Firebase Authentication — never stored in plaintext</li>
+        <li>Email verification required before dashboard access</li>
+        <li>Sessions persist securely via Firebase tokens</li>
+        <li>Rate limited: Firebase blocks brute-force automatically</li>
+        <li>All connections encrypted via HTTPS/TLS</li>
+      </ul>
+    </div>
+
+    <p style="text-align:center;margin-top:18px;font-size:12px;color:var(--muted)">
+      Need help?
+      <a href="mailto:ebaysupporthunter@gmail.com" style="color:var(--neon)">ebaysupporthunter@gmail.com</a>
+    </p>
+
+  </div><!-- /auth-box -->
+</div>
+
+<!-- ─────────────────────────────────────────────
+     Firebase SDK (compat v9) — loaded from CDN
+     ───────────────────────────────────────────── -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="device.js"></script>
+<script src="i18n.js"></script>
+
+<script>
+"use strict";
+
+/* ═══════════════════════════════════════════════════════════
+   LOGIN PAGE — Real Firebase Authentication
+   ═══════════════════════════════════════════════════════════ */
+
+const $ = id => document.getElementById(id);
+
+// ── Rate limiter (client-side supplement to Firebase's own) ──
+const loginAttempts = [];
+const RATE_MAX = 5;
+const RATE_WINDOW = 15 * 60 * 1000;
+
+function recordAttempt() {
+  const now = Date.now();
+  loginAttempts.push(now);
+  const recent = loginAttempts.filter(t => now - t < RATE_WINDOW);
+  loginAttempts.length = 0;
+  loginAttempts.push(...recent);
+  const pct = Math.min((recent.length / RATE_MAX) * 100, 100);
+  const fill = $("rateFill");
+  if (fill) fill.style.width = pct + "%";
+  return recent.length <= RATE_MAX;
+}
+
+// ── Helpers ──
+function showError(msg) {
+  const el = $("authError");
+  if (!el) return;
+  el.innerHTML = msg;
+  el.classList.add("show");
+  $("authSuccess")?.classList.remove("show");
+}
+function showSuccess(msg) {
+  const el = $("authSuccess");
+  if (!el) return;
+  el.innerHTML = msg;
+  el.classList.add("show");
+  $("authError")?.classList.remove("show");
+}
+function clearMessages() {
+  $("authError")?.classList.remove("show");
+  $("authSuccess")?.classList.remove("show");
+}
+
+function isValidEmail(e) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+}
+
+function sanitize(s) {
+  return String(s).replace(/[<>"'&]/g, "").trim().slice(0, 300);
+}
+
+function isSuspicious(s) {
+  return /SELECT|INSERT|DROP|UNION|<script|javascript:|on\w+=/i.test(s);
+}
+
+function setLoading(btn, loading, defaultText) {
+  if (!btn) return;
+  btn.disabled = loading;
+  btn.innerHTML = loading
+    ? `<span class="btn-spinner"></span>Loading...`
+    : defaultText;
+}
+
+// ── Panel switcher ──
+function switchPanel(name) {
+  clearMessages();
+
+  const panels = {
+    login:    $("loginPanel"),
+    register: $("registerPanel"),
+    forgot:   $("forgotPanel"),
+    verify:   $("verifyPanel"),
+  };
+
+  Object.values(panels).forEach(p => { if (p) p.classList.remove("active"); });
+
+  const tabs = $("authTabs");
+  if (tabs) {
+    tabs.style.display = (name === "forgot" || name === "verify") ? "none" : "";
+  }
+
+  $("tabLogin")?.classList.toggle("active", name === "login");
+  $("tabRegister")?.classList.toggle("active", name === "register");
+
+  const target = panels[name];
+  if (target) target.classList.add("active");
+}
+
+// Tab click handlers
+document.querySelectorAll(".auth-tab[data-panel]").forEach(btn => {
+  btn.addEventListener("click", () => switchPanel(btn.dataset.panel));
+});
+
+// ── Password toggles ──
+document.querySelectorAll(".eye-toggle").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const input = document.getElementById(btn.dataset.target);
+    if (!input) return;
+    const isPass = input.type === "password";
+    input.type = isPass ? "text" : "password";
+    btn.textContent = isPass ? "🙈" : "👁";
+  });
+});
+
+// ── Password strength ──
+$("regPass")?.addEventListener("input", function () {
+  const v = this.value;
+  const el = $("passStrength");
+  if (!el) return;
+  if (!v) { el.textContent = ""; return; }
+  let score = 0;
+  if (v.length >= 8)  score++;
+  if (v.length >= 12) score++;
+  if (/[A-Z]/.test(v)) score++;
+  if (/[0-9]/.test(v)) score++;
+  if (/[^a-zA-Z0-9]/.test(v)) score++;
+  const labels = ["", "Weak", "Weak", "Fair", "Good", "Strong"];
+  const colors = ["", "#ef4444", "#ef4444", "#f59e0b", "#3b82f6", "#10b981"];
+  el.textContent = "Strength: " + (labels[score] || "Weak");
+  el.style.color  = colors[score] || "#ef4444";
+});
+
+// ── SIGN IN ──
+$("loginBtn")?.addEventListener("click", handleLogin);
+$("loginPass")?.addEventListener("keydown", e => { if (e.key === "Enter") handleLogin(); });
+
+async function handleLogin() {
+  clearMessages();
+
+  const email = $("loginEmail")?.value.trim();
+  const pass  = $("loginPass")?.value;
+
+  if (!email || !pass) {
+    showError("Please enter your email and password.");
+    return;
+  }
+  if (!isValidEmail(email)) {
+    showError("Please enter a valid email address.");
+    return;
+  }
+  if (isSuspicious(email) || isSuspicious(pass)) {
+    window.location.replace("blocked.html?r=injection");
+    return;
+  }
+  if (!recordAttempt()) {
+    showError("Too many sign-in attempts. Please wait 15 minutes before trying again.");
+    return;
+  }
+
+  const btn = $("loginBtn");
+  setLoading(btn, true, "Sign In →");
+
+  try {
+    const result = await titanAuth.login({ email, password: pass });
+
+    // Successful — redirect based on role
+    const redirect = new URLSearchParams(location.search).get("redirect");
+    if (result.role === "admin") {
+      window.location.replace(redirect || "admin.html");
+    } else {
+      window.location.replace(redirect || "dashboard.html");
+    }
+
+  } catch (err) {
+    setLoading(btn, false, "Sign In →");
+
+    const msg = err.message || "Sign in failed. Please try again.";
+
+    // Firebase not configured — clearest possible message
+    if (msg.includes("FIREBASE_NOT_CONFIGURED")) {
+      showError("⚙️ Authentication is not configured yet. If you are the site owner, set your Firebase environment variables and redeploy.");
+      return;
+    }
+
+    // User has no access — send to pricing
+    if (err.cause === "no_access" || msg.includes("purchase")) {
+      showError(
+        msg + ' <a href="index.html#pricing" style="color:var(--neon);font-weight:600">→ View Plans</a>'
+      );
+      return;
+    }
+
+    // Email not verified — offer resend
+    if (err.cause === "unverified" || msg.includes("verify")) {
+      showError(
+        "Please verify your email before signing in. " +
+        '<button onclick="resendFromLogin()" style="background:none;border:none;color:var(--neon);font-family:var(--font-b);font-size:13px;font-weight:600;cursor:pointer;padding:0">Resend verification email →</button>'
+      );
+      return;
+    }
+
+    showError(msg);
+  }
+}
+
+// Resend verification from within the error message
+window.resendFromLogin = async function () {
+  const email = $("loginEmail")?.value.trim();
+  if (!email) {
+    showError("Enter your email address above, then click resend.");
+    return;
+  }
+  try {
+    // Sign in temporarily to get user object so we can send verification
+    // Firebase requires a signed-in user to send verification
+    showError("📧 Sending verification email...");
+    // We can't easily resend without a user object. Direct them to register again or contact support.
+    showError(
+      "Please check your spam folder. If the link has expired, " +
+      '<a href="mailto:ebaysupporthunter@gmail.com" style="color:var(--neon)">contact support</a> for a new link.'
+    );
+  } catch (err) {
+    showError("Could not send verification email. Please contact support.");
+  }
+};
+
+// ── REGISTER ──
+$("registerBtn")?.addEventListener("click", handleRegister);
+$("regPass2")?.addEventListener("keydown", e => { if (e.key === "Enter") handleRegister(); });
+
+async function handleRegister() {
+  clearMessages();
+
+  const first  = $("regFirst")?.value.trim();
+  const last   = $("regLast")?.value.trim();
+  const email  = $("regEmail")?.value.trim();
+  const pass   = $("regPass")?.value;
+  const pass2  = $("regPass2")?.value;
+  const terms  = $("regTerms")?.checked;
+
+  if (!first || !email || !pass || !pass2) {
+    showError("Please fill in all required fields.");
+    return;
+  }
+  if (!isValidEmail(email)) {
+    showError("Please enter a valid email address.");
+    return;
+  }
+  if (pass.length < 8) {
+    showError("Password must be at least 8 characters.");
+    return;
+  }
+  if (pass !== pass2) {
+    showError("Passwords do not match. Please check and try again.");
+    return;
+  }
+  if (!terms) {
+    showError("Please accept the Terms of Service to continue.");
+    return;
+  }
+  if (isSuspicious(email) || isSuspicious(first)) {
+    window.location.replace("blocked.html?r=injection");
+    return;
+  }
+
+  const btn = $("registerBtn");
+  setLoading(btn, true, "Create Account →");
+
+  try {
+    const result = await titanAuth.register({ firstName: sanitize(first), lastName: sanitize(last), email, password: pass });
+
+    // Show verify panel
+    const verifyDisplay = $("verifyEmailDisplay");
+    if (verifyDisplay) verifyDisplay.textContent = sanitize(email);
+    switchPanel("verify");
+
+    // If the verification email failed to send, tell the user honestly
+    // instead of letting them wait for an email that will never arrive.
+    if (result && result.emailSent === false) {
+      showError(
+        "✅ Account created, but we couldn't send the verification email " +
+        "(" + (result.emailError || "delivery error") + "). " +
+        "Use the resend button below, or contact support if it persists."
+      );
+    }
+
+  } catch (err) {
+    setLoading(btn, false, "Create Account →");
+
+    const msg = err.message || "Registration failed.";
+    if (msg.includes("FIREBASE_NOT_CONFIGURED")) {
+      showError("⚙️ Account creation is not available yet (Firebase not configured). If you are the site owner, set your Firebase environment variables and redeploy.");
+      return;
+    }
+    if (msg.includes("already exists") || msg.includes("already in use")) {
+      showError(
+        "An account with this email already exists. " +
+        '<button onclick="switchPanel(\'login\')" style="background:none;border:none;color:var(--neon);font-family:var(--font-b);font-size:13px;font-weight:600;cursor:pointer;padding:0">Sign in instead →</button>'
+      );
+    } else {
+      showError(msg);
+    }
+  }
+}
+
+// ── FORGOT PASSWORD ──
+$("forgotLink")?.addEventListener("click", () => { clearMessages(); switchPanel("forgot"); });
+$("forgotBack")?.addEventListener("click", () => { clearMessages(); switchPanel("login"); });
+$("forgotBtn")?.addEventListener("click", handleForgot);
+$("forgotEmail")?.addEventListener("keydown", e => { if (e.key === "Enter") handleForgot(); });
+
+async function handleForgot() {
+  clearMessages();
+  const email = $("forgotEmail")?.value.trim();
+  if (!email || !isValidEmail(email)) {
+    showError("Please enter a valid email address.");
+    return;
+  }
+
+  const btn = $("forgotBtn");
+  setLoading(btn, true, "Send Reset Link →");
+
+  try {
+    // Firebase sends the reset email directly — no backend needed
+    await titanAuth.sendPasswordReset(email);
+    showSuccess("✅ Password reset link sent! Check your inbox (and spam folder). The link expires in 1 hour.");
+    $("forgotEmail").value = "";
+  } catch (err) {
+    showError(err.message || "Could not send reset email. Please try again.");
+  } finally {
+    setLoading(btn, false, "Send Reset Link →");
+  }
+}
+
+// ── RESEND VERIFICATION ──
+$("resendVerifyBtn")?.addEventListener("click", async function () {
+  const btn = this;
+  btn.disabled = true;
+  btn.textContent = "⟳ Sending...";
+  try {
+    await titanAuth.resendVerification();
+    btn.textContent = "✅ Sent! Check your inbox.";
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "📧 Resend verification email";
+    showError(err.message || "Could not resend. Please try again.");
+  }
+});
+
+// ── AUTH STATE CHECK on page load ──
+// If user is already signed in and verified + has access → redirect to dashboard
+(function () {
+  const loading   = $("authLoading");
+  const authWrap  = $("authWrap");
+
+  // Show loading spinner while Firebase checks auth state
+  if (loading) loading.classList.add("show");
+
+  // onAuthStateChanged fires immediately if user is cached
+  const unsubscribe = titanAuth.onAuthChange(async (user) => {
+    unsubscribe();
+
+    if (!user) {
+      // No user — show auth form
+      if (loading) loading.classList.remove("show");
+      if (authWrap) authWrap.style.display = "flex";
+      handleURLParams();
+      return;
+    }
+
+    // User exists in Firebase — check if they're verified + have access
+    try {
+      await user.reload();
+      if (!user.emailVerified) {
+        // Signed in but not verified — show form with message
+        if (loading) loading.classList.remove("show");
+        if (authWrap) authWrap.style.display = "flex";
+        showError(
+          "Your email is not verified yet. " +
+          '<button onclick="resendFromLogin()" style="background:none;border:none;color:var(--neon);font-family:var(--font-b);font-size:13px;font-weight:600;cursor:pointer;padding:0">Resend verification →</button>'
+        );
+        return;
+      }
+
+      const { db } = getFirebase();
+      const doc = await db.collection("users").doc(user.uid).get();
+
+      if (!doc.exists) {
+        if (loading) loading.classList.remove("show");
+        if (authWrap) authWrap.style.display = "flex";
+        return;
+      }
+
+      const data    = doc.data();
+      const isAdmin = user.email.toLowerCase() === window.ADMIN_EMAIL.toLowerCase()
+                      || data.role === "admin";
+
+      // Phase 2 fix: hasAccess no longer blocks entry. Any verified user is
+      // redirected into the platform; premium features remain gated downstream.
+      // All good — redirect
+      const redirect = new URLSearchParams(location.search).get("redirect");
+      window.location.replace(redirect || (isAdmin ? "admin.html" : "dashboard.html"));
+
+    } catch (err) {
+      if (loading) loading.classList.remove("show");
+      if (authWrap) authWrap.style.display = "flex";
+    }
+  });
+})();
+
+// ── URL params ──
+function handleURLParams() {
+  const p = new URLSearchParams(location.search);
+
+  // Phase 13: ?tab=register opens the Create Account panel directly
+  const tab = p.get("tab");
+  if (tab === "register") { try { switchPanel("register"); } catch(e){} }
+  else if (tab === "login") { try { switchPanel("login"); } catch(e){} }
+
+  const reasonMessages = {
+    timeout:      "⏱ Your session expired. Please sign in again.",
+    logout:       "✅ You've been signed out securely.",
+    auth_required:"🔒 Please sign in to access that page.",
+    unverified:   "📧 Please verify your email before signing in.",
+    no_access:    "🔒 You need platform access. <a href='index.html#pricing' style='color:var(--neon)'>Get Access →</a>",
+    error:        "Something went wrong. Please sign in again.",
+  };
+
+  const successReasons = ["logout", "verified"];
+  const reason = p.get("reason");
+
+  if (p.get("verified") === "1") {
+    showSuccess("✅ Email verified successfully! You can now sign in.");
+  } else if (p.get("reset") === "1") {
+    showSuccess("✅ Password reset successfully. You can now sign in with your new password.");
+  } else if (reason && reasonMessages[reason]) {
+    if (successReasons.includes(reason)) {
+      showSuccess(reasonMessages[reason]);
+    } else {
+      showError(reasonMessages[reason]);
+    }
+  }
+}
+
+</script>
+</body>
+</html>

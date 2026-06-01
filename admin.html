@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta http-equiv="X-Content-Type-Options" content="nosniff"/>
+<meta http-equiv="X-Frame-Options" content="DENY"/>
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+<title>Admin — eBay Titan AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+/* Re-use dashboard layout classes */
+.dash-layout{display:flex;min-height:100vh;position:relative;z-index:1;}
+.dash-sidebar{width:220px;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;z-index:200;background:rgba(4,4,10,.97);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:transform .3s;}
+.dash-sidebar-head{padding:20px 18px 16px;border-bottom:1px solid var(--border);}
+.dash-nav{flex:1;overflow-y:auto;padding:8px 0;}
+.dash-nav-btn{display:flex;align-items:center;gap:11px;width:100%;background:none;border:none;border-left:3px solid transparent;color:var(--muted);padding:12px 18px;font-family:var(--font-b);font-size:13.5px;font-weight:500;cursor:pointer;transition:all .2s;}
+.dash-nav-btn:hover{color:var(--text-2);background:rgba(124,58,237,.07);}
+.dash-nav-btn.active{color:var(--neon);font-weight:600;background:rgba(124,58,237,.13);border-left-color:var(--purple);}
+.dash-nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0;}
+.dash-divider{height:1px;background:var(--border);margin:6px 18px;}
+.dash-sidebar-foot{padding:14px 18px;}
+.dash-main{flex:1;margin-left:220px;min-height:100vh;padding:36px 32px;overflow-y:auto;}
+.dash-panel{display:none;}
+.dash-panel.active{display:block;animation:fadeIn .3s ease;}
+/* Admin specific */
+.admin-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,rgba(245,158,11,.2),rgba(239,68,68,.15));border:1px solid rgba(245,158,11,.35);border-radius:100px;padding:3px 12px;font-size:10px;font-weight:800;font-family:var(--font-d);color:#fbbf24;letter-spacing:.07em;text-transform:uppercase;}
+.stat-card{padding:22px 24px;border-radius:14px;transition:transform .3s;}
+.stat-card:hover{transform:translateY(-3px);}
+.stat-val{font-family:var(--font-d);font-size:28px;font-weight:800;line-height:1;}
+.stat-lbl{font-size:12px;font-weight:600;margin:5px 0 2px;}
+.stat-sub{font-size:11px;color:var(--muted);}
+/* Users table */
+.users-table{width:100%;border-collapse:collapse;font-size:13px;}
+.users-table th{background:rgba(124,58,237,.1);color:var(--neon);font-family:var(--font-d);font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);font-weight:700;}
+.users-table td{padding:11px 14px;border-bottom:1px solid rgba(124,58,237,.06);vertical-align:middle;}
+.users-table tr:hover td{background:rgba(124,58,237,.03);}
+.users-table-wrap{border-radius:14px;overflow:hidden;border:1px solid var(--border);}
+/* Search bar */
+.search-input{background:rgba(10,10,24,.8);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:var(--font-b);font-size:14px;padding:10px 16px;outline:none;transition:border-color .3s;width:260px;}
+.search-input:focus{border-color:var(--purple-l);}
+/* Grant modal */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;animation:fadeIn .2s ease;}
+.modal-card{background:#0d0d1e;border:1px solid rgba(124,58,237,.3);border-radius:18px;padding:32px;max-width:420px;width:100%;}
+.modal-card h3{font-family:var(--font-d);font-weight:800;font-size:18px;margin-bottom:8px;}
+.modal-card p{font-size:13.5px;color:var(--muted);margin-bottom:20px;line-height:1.7;}
+/* Log entries */
+.log-entry{padding:10px 14px;border-radius:8px;border:1px solid;font-size:12px;font-family:var(--font-m);margin-bottom:6px;}
+.log-entry.brute_force,.log-entry.rate_limit{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.2);color:#fca5a5;}
+.log-entry.login_wrong_password{background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.2);color:#fbbf24;}
+.log-entry.unknown{background:rgba(124,58,237,.07);border-color:rgba(124,58,237,.15);color:var(--muted);}
+/* Responsive */
+@media(max-width:900px){.dash-sidebar{transform:translateX(-100%);}.dash-sidebar.open{transform:translateX(0);}.dash-main{margin-left:0;padding:24px 18px;}}
+</style>
+</head>
+<body class="admin-page" style="background:var(--bg)">
+
+<div class="orb-container" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<!-- Auth loading overlay -->
+<div id="adminAuthLoading" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(4,4,8,.97);backdrop-filter:blur(8px);align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+  <div style="width:44px;height:44px;border-radius:50%;border:3px solid rgba(245,158,11,.2);border-top-color:#f59e0b;animation:spin .7s linear infinite;"></div>
+  <div style="font-size:14px;color:var(--muted)">Verifying admin credentials...</div>
+</div>
+
+<!-- Main admin content — hidden until auth confirmed -->
+<div id="adminMainContent" style="display:none">
+
+<div class="dash-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="dash-sidebar" id="adminSidebar">
+    <div class="dash-sidebar-head">
+      <a href="index.html" style="display:flex;align-items:center;gap:9px;text-decoration:none">
+        <div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#3b82f6);display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 14px rgba(124,58,237,.4)">⚡</div>
+        <span style="font-family:var(--font-d);font-weight:800;font-size:14px;color:var(--text)">TITAN <span class="neon-text">ADMIN</span></span>
+      </a>
+      <div style="margin-top:10px"><div class="admin-badge">👑 Admin Panel</div></div>
+    </div>
+
+    <nav class="dash-nav">
+      <button class="dash-nav-btn active" data-panel="overview"><span class="dash-nav-icon">📊</span>Overview</button>
+      <button class="dash-nav-btn" data-panel="users"><span class="dash-nav-icon">👥</span>Users</button>
+      <button class="dash-nav-btn" data-panel="security"><span class="dash-nav-icon">🔒</span>Security Logs</button>
+      <div class="dash-divider"></div>
+      <button class="dash-nav-btn" data-panel="settings"><span class="dash-nav-icon">⚙️</span>Settings</button>
+      <a href="dashboard.html" class="dash-nav-btn"><span class="dash-nav-icon">📚</span>User Dashboard</a>
+    </nav>
+
+    <div class="dash-sidebar-foot">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">
+        Signed in as admin:<br/>
+        <span class="dash-user-email" style="color:var(--gold);font-size:11px;font-family:var(--font-m)"></span>
+      </div>
+      <button id="adminLogout" class="btn-ghost" style="width:100%;font-size:12px;padding:8px;border-color:rgba(239,68,68,.25);color:#fca5a5">← Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="dash-main">
+
+    <!-- Topbar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:14px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="dash-hamburger" id="adminSidebarToggle" style="display:none;background:none;border:1px solid var(--border);border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--text-2);font-size:18px">☰</button>
+        <div>
+          <h1 id="adminPanelTitle" style="font-family:var(--font-d);font-weight:800;font-size:26px;letter-spacing:-.02em">Admin Overview</h1>
+          <p id="adminPanelSub" style="font-size:13.5px;color:var(--muted);margin-top:3px">Platform management and analytics</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn-ghost" style="font-size:12px;padding:8px 16px" onclick="loadAdminUsers()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <!-- ══ OVERVIEW ══ -->
+    <div class="dash-panel active" data-panel="overview">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-bottom:28px">
+        <div class="stat-card glass">
+          <div style="font-size:22px;margin-bottom:10px">👥</div>
+          <div class="stat-val" id="adminTotalUsers" style="color:#a78bfa">—</div>
+          <div class="stat-lbl">Total Users</div>
+          <div class="stat-sub">All registered accounts</div>
+        </div>
+        <div class="stat-card glass">
+          <div style="font-size:22px;margin-bottom:10px">✅</div>
+          <div class="stat-val" id="adminWithAccess" style="color:#6ee7b7">—</div>
+          <div class="stat-lbl">Paying Members</div>
+          <div class="stat-sub">Accounts with access</div>
+        </div>
+        <div class="stat-card glass">
+          <div style="font-size:22px;margin-bottom:10px">📈</div>
+          <div class="stat-val" id="adminNewThisWeek" style="color:#60a5fa">—</div>
+          <div class="stat-lbl">New This Week</div>
+          <div class="stat-sub">Registrations (7 days)</div>
+        </div>
+        <div class="stat-card glass">
+          <div style="font-size:22px;margin-bottom:10px">💰</div>
+          <div class="stat-val" id="adminRevEst" style="color:#f59e0b">—</div>
+          <div class="stat-lbl">Est. Revenue</div>
+          <div class="stat-sub">Paying × $55</div>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:24px;border-radius:16px;margin-bottom:20px">
+        <h3 style="font-family:var(--font-d);font-weight:700;font-size:16px;margin-bottom:16px">⚡ Quick Actions</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-glow" style="padding:10px 20px;font-size:13px" onclick="switchAdminPanel('users')">👥 Manage Users</button>
+          <button class="btn-ghost" style="font-size:13px;padding:10px 20px" onclick="switchAdminPanel('security')">🔒 View Security Logs</button>
+          <button class="btn-ghost" style="font-size:13px;padding:10px 20px" onclick="loadAdminUsers()">↻ Refresh Data</button>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:20px 24px;border-radius:14px;border-color:rgba(245,158,11,.2);background:rgba(245,158,11,.04)">
+        <p style="font-size:13px;color:#fbbf24;line-height:1.7">
+          ⚠️ <strong>Admin panel is accessible only to loordmri428@gmail.com</strong> — all other accounts are redirected automatically by Firebase Auth + Firestore role check. This is not enforced by client-side code alone.
+        </p>
+      </div>
+    </div>
+
+    <!-- ══ USERS ══ -->
+    <div class="dash-panel" data-panel="users">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px">
+        <h3 style="font-family:var(--font-d);font-weight:700;font-size:17px">All Registered Users</h3>
+        <div style="display:flex;gap:10px;align-items:center">
+          <input class="search-input" type="text" id="userSearch" placeholder="🔍 Search by email..." oninput="filterUsers(this.value)"/>
+          <button class="btn-glow" style="padding:9px 18px;font-size:13px" onclick="openGrantModal()">+ Grant Access</button>
+        </div>
+      </div>
+      <div class="users-table-wrap glass">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Access</th>
+              <th>Registered</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersBody">
+            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px" id="userCount"></p>
+    </div>
+
+    <!-- ══ SECURITY LOGS ══ -->
+    <div class="dash-panel" data-panel="security">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px">
+        <h3 style="font-family:var(--font-d);font-weight:700;font-size:17px">Security Event Log</h3>
+        <button class="btn-ghost" style="font-size:13px;padding:9px 18px" onclick="loadSecurityLogs()">↻ Refresh</button>
+      </div>
+      <div id="securityLogsContainer">
+        <p style="color:var(--muted);font-size:13px">Click Refresh to load recent security events.</p>
+      </div>
+    </div>
+
+    <!-- ══ SETTINGS ══ -->
+    <div class="dash-panel" data-panel="settings">
+      <div class="glass" style="padding:28px;border-radius:16px;max-width:520px">
+        <h3 style="font-family:var(--font-d);font-weight:800;font-size:17px;margin-bottom:20px">⚙️ Platform Settings</h3>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <label style="font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:7px">Support Email</label>
+            <input type="email" value="ebaysupporthunter@gmail.com" readonly
+              style="width:100%;background:rgba(10,10,24,.6);border:1px solid var(--border);border-radius:10px;color:var(--muted);font-family:var(--font-m);font-size:13px;padding:11px 15px;outline:none;"/>
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:7px">Platform Price</label>
+            <input type="text" value="$55.00 USD (one-time)" readonly
+              style="width:100%;background:rgba(10,10,24,.6);border:1px solid var(--border);border-radius:10px;color:var(--muted);font-family:var(--font-m);font-size:13px;padding:11px 15px;outline:none;"/>
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:7px">PayPal Link</label>
+            <input type="text" value="https://www.paypal.me/EsSa799/55" readonly
+              style="width:100%;background:rgba(10,10,24,.6);border:1px solid var(--border);border-radius:10px;color:var(--muted);font-family:var(--font-m);font-size:13px;padding:11px 15px;outline:none;"/>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;padding:16px 18px;background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.15);border-radius:11px">
+          <p style="font-size:12.5px;color:#67e8f9;line-height:1.7">
+            🔒 <strong>Firestore security rules</strong> enforce that only this admin account (loordmri428@gmail.com) can read/write all user documents and security logs. Even if someone discovers this admin URL, Firebase will deny all read/write access unless they're authenticated as the admin.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main><!-- /dash-main -->
+</div><!-- /dash-layout -->
+
+<!-- Grant Access Modal -->
+<div class="modal-overlay" id="grantModal">
+  <div class="modal-card">
+    <h3>🔑 Grant Platform Access</h3>
+    <p>Enter the user's email address to manually grant them dashboard access. This is for users who paid but weren't automatically activated.</p>
+    <div style="margin-bottom:14px">
+      <label style="font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:7px">User Email</label>
+      <input type="email" id="grantEmail" placeholder="user@email.com"
+        style="width:100%;background:rgba(10,10,24,.8);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:var(--font-b);font-size:14px;padding:12px 16px;outline:none;transition:border-color .3s"/>
+    </div>
+    <div id="grantModalError" style="display:none;color:#fca5a5;font-size:13px;margin-bottom:12px"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-glow" id="grantModalConfirm" style="flex:1;padding:13px">Grant Access →</button>
+      <button class="btn-ghost" onclick="closeGrantModal()" style="padding:13px 20px">Cancel</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /adminMainContent -->
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="i18n.js"></script>
+<script src="device.js"></script>
+<script src="main.js"></script>
+
+<script>
+"use strict";
+
+/* ── Admin panel switcher ── */
+const adminPanelMeta = {
+  overview: { title: "Admin Overview",      sub: "Platform analytics and quick actions" },
+  users:    { title: "User Management",     sub: "View and manage all registered users" },
+  security: { title: "Security Logs",       sub: "Recent authentication and security events" },
+  settings: { title: "Platform Settings",   sub: "Configuration and account details" },
+};
+
+window.switchAdminPanel = function(name) {
+  document.querySelectorAll(".dash-panel").forEach(p => p.classList.toggle("active", p.dataset.panel === name));
+  document.querySelectorAll(".dash-nav-btn[data-panel]").forEach(b => b.classList.toggle("active", b.dataset.panel === name));
+  const meta = adminPanelMeta[name] || {};
+  const t = document.getElementById("adminPanelTitle");
+  const s = document.getElementById("adminPanelSub");
+  if (t) t.textContent = meta.title || name;
+  if (s) s.textContent = meta.sub || "";
+
+  if (name === "users")    loadAdminUsers();
+  if (name === "security") loadSecurityLogs();
+  if (name === "overview") refreshStats();
+};
+
+document.querySelectorAll(".dash-nav-btn[data-panel]").forEach(btn => {
+  btn.addEventListener("click", () => switchAdminPanel(btn.dataset.panel));
+});
+
+// Sidebar toggle mobile
+document.getElementById("adminSidebarToggle")?.addEventListener("click", () => {
+  document.getElementById("adminSidebar")?.classList.toggle("open");
+});
+const mediaQ = window.matchMedia("(max-width:900px)");
+document.getElementById("adminSidebarToggle").style.display = mediaQ.matches ? "block" : "none";
+mediaQ.addEventListener("change", e => {
+  document.getElementById("adminSidebarToggle").style.display = e.matches ? "block" : "none";
+});
+
+/* ── Stats ── */
+async function refreshStats() {
+  try {
+    const stats = await titanAuth.getStats();
+    const els = {
+      adminTotalUsers:  stats.totalUsers,
+      adminWithAccess:  stats.withAccess,
+      adminNewThisWeek: stats.newThisWeek,
+      adminRevEst:      `$${(stats.withAccess * 55).toLocaleString()}`,
+    };
+    Object.entries(els).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    });
+  } catch(err) {
+    console.error("Stats error:", err);
+  }
+}
+
+/* ── Users table ── */
+let _allUsers = [];
+
+window.loadAdminUsers = async function() {
+  const tbody = document.getElementById("adminUsersBody");
+  if (!tbody) return;
+
+  tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;font-size:13px">⟳ Loading users...</td></tr>`;
+
+  try {
+    _allUsers = await titanAuth.listUsers(500);
+    renderUsersTable(_allUsers);
+    refreshStats();
+
+    const countEl = document.getElementById("userCount");
+    if (countEl) countEl.textContent = `Showing ${_allUsers.length} users`;
+
+  } catch(err) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#fca5a5;padding:24px;font-size:13px">Error: ${err.message}</td></tr>`;
+  }
+};
+
+function renderUsersTable(users) {
+  const tbody = document.getElementById("adminUsersBody");
+  if (!tbody) return;
+
+  if (!users.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;font-size:13px">No users found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = users.map(u => {
+    const isAdmin  = u.role === "admin";
+    const date     = u.createdAt?.toDate ? u.createdAt.toDate().toLocaleDateString("en-GB") : "—";
+    return `
+    <tr>
+      <td style="font-family:var(--font-m);font-size:12px;color:var(--text-2);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${u.email}</td>
+      <td style="font-size:12.5px;color:var(--muted)">${u.firstName ? u.firstName + " " + (u.lastName || "") : "—"}</td>
+      <td>
+        <span class="badge-${isAdmin ? "amber" : "blue"}" style="font-size:10px">
+          ${isAdmin ? "👑 admin" : "user"}
+        </span>
+      </td>
+      <td>
+        <span class="badge-${u.hasAccess ? "green" : "red"}" style="font-size:10px">
+          ${u.hasAccess ? "✓ Active" : "✗ Inactive"}
+        </span>
+      </td>
+      <td style="font-size:11.5px;color:var(--muted)">${date}</td>
+      <td>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          ${!isAdmin ? (
+            u.hasAccess
+              ? `<button class="btn-ghost" style="font-size:11px;padding:4px 10px;border-color:rgba(239,68,68,.3);color:#fca5a5" onclick="adminRevokeAccess('${u.uid}', this)">Revoke</button>`
+              : `<button class="btn-ghost" style="font-size:11px;padding:4px 10px;color:var(--neon)" onclick="adminGrantAccess('${u.uid}', this)">Grant</button>`
+          ) : '<span style="font-size:11px;color:var(--gold)">Admin</span>'}
+        </div>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+/* ── User search filter ── */
+window.filterUsers = function(query) {
+  if (!query.trim()) { renderUsersTable(_allUsers); return; }
+  const q = query.toLowerCase();
+  const filtered = _allUsers.filter(u =>
+    u.email?.toLowerCase().includes(q) ||
+    u.firstName?.toLowerCase().includes(q) ||
+    u.lastName?.toLowerCase().includes(q)
+  );
+  renderUsersTable(filtered);
+  const countEl = document.getElementById("userCount");
+  if (countEl) countEl.textContent = `Showing ${filtered.length} of ${_allUsers.length} users`;
+};
+
+/* ── Grant access modal ── */
+window.openGrantModal = function() {
+  document.getElementById("grantModal")?.classList.add("open");
+  document.getElementById("grantEmail")?.focus();
+};
+window.closeGrantModal = function() {
+  document.getElementById("grantModal")?.classList.remove("open");
+  if (document.getElementById("grantEmail")) document.getElementById("grantEmail").value = "";
+  const errEl = document.getElementById("grantModalError");
+  if (errEl) errEl.style.display = "none";
+};
+
+document.getElementById("grantModal")?.addEventListener("click", e => {
+  if (e.target === document.getElementById("grantModal")) closeGrantModal();
+});
+
+document.getElementById("grantModalConfirm")?.addEventListener("click", async function() {
+  const email   = document.getElementById("grantEmail")?.value.trim().toLowerCase();
+  const errEl   = document.getElementById("grantModalError");
+  const btn     = this;
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (errEl) { errEl.textContent = "Please enter a valid email address."; errEl.style.display = "block"; }
+    return;
+  }
+
+  btn.disabled = true; btn.innerHTML = "⟳ Granting...";
+
+  try {
+    const { db } = getFirebase();
+    // Find user by email
+    const snap = await db.collection("users").where("email", "==", email).limit(1).get();
+
+    if (snap.empty) {
+      // User doesn't exist in Firestore yet — they may not have registered
+      if (errEl) {
+        errEl.textContent = `No account found for "${email}". The user must register first.`;
+        errEl.style.display = "block";
+      }
+      btn.disabled = false; btn.innerHTML = "Grant Access →";
+      return;
+    }
+
+    const userDoc = snap.docs[0];
+    await titanAuth.adminSetAccess(userDoc.id, true);
+
+    closeGrantModal();
+    await loadAdminUsers();
+
+    // Show brief success
+    const topbar = document.querySelector(".dash-main");
+    const notice = document.createElement("div");
+    notice.style.cssText = "background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);border-radius:10px;padding:12px 18px;font-size:13px;color:#6ee7b7;margin-bottom:16px";
+    notice.textContent = `✅ Access granted to ${email}`;
+    topbar?.insertBefore(notice, topbar.firstChild);
+    setTimeout(() => notice.remove(), 4000);
+
+  } catch(err) {
+    if (errEl) { errEl.textContent = "Error: " + err.message; errEl.style.display = "block"; }
+    btn.disabled = false; btn.innerHTML = "Grant Access →";
+  }
+});
+
+/* ── Security logs ── */
+async function loadSecurityLogs() {
+  const container = document.getElementById("securityLogsContainer");
+  if (!container) return;
+  container.innerHTML = `<p style="color:var(--muted);font-size:13px">⟳ Loading security logs...</p>`;
+
+  try {
+    const { db } = getFirebase();
+    const snap = await db.collection("security_logs")
+      .orderBy("timestamp", "desc")
+      .limit(100)
+      .get();
+
+    if (snap.empty) {
+      container.innerHTML = `<p style="color:var(--muted);font-size:13px">No security events logged yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = snap.docs.map(doc => {
+      const d    = doc.data();
+      const ts   = d.timestamp?.toDate ? d.timestamp.toDate().toLocaleString() : "—";
+      const type = d.type || "unknown";
+      return `
+        <div class="log-entry ${type.replace(/[^a-z_]/g, "")}">
+          <strong>${type}</strong> · ${ts}<br/>
+          <span style="opacity:.7">IP: ${d.ip || "—"} · ${JSON.stringify(d.data || {}).slice(0, 120)}</span>
+        </div>`;
+    }).join("");
+
+  } catch(err) {
+    container.innerHTML = `<p style="color:#fca5a5;font-size:13px">Error loading logs: ${err.message}</p>`;
+  }
+}
+
+/* ── Initial data load ── */
+// initAdminWithFirebase() in main.js calls refreshStats + loadAdminUsers,
+// but we also call them here as a backup after DOM settles
+document.addEventListener("DOMContentLoaded", () => {
+  // Will only run after main.js confirms admin auth via requireAdmin()
+  // The 'adminMainContent' visibility gate ensures this is safe
+});
+</script>
+</body>
+</html>

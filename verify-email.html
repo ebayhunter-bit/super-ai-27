@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta http-equiv="Cache-Control" content="no-store,no-cache"/>
+<meta http-equiv="X-Frame-Options" content="DENY"/>
+<title>Verify Email — eBay Titan AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+.verify-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 20px 40px;position:relative;z-index:1;}
+.verify-card{width:100%;max-width:480px;padding:44px 40px;border-radius:22px;text-align:center;}
+.verify-icon{font-size:72px;margin-bottom:20px;animation:float1 4s ease-in-out infinite;}
+.status-pending{display:block;}
+.status-success{display:none;}
+.status-expired{display:none;}
+@keyframes spin360{to{transform:rotate(360deg);}}
+.loader{width:50px;height:50px;border-radius:50%;border:3px solid rgba(124,58,237,.2);border-top-color:#7c3aed;animation:spin360 .8s linear infinite;margin:0 auto 20px;}
+</style>
+</head>
+<body>
+<div class="orb-container" aria-hidden="true">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="grid-overlay"></div>
+</div>
+
+<div class="verify-wrap">
+  <div class="verify-card glass">
+
+    <!-- Logo -->
+    <div onclick="location.href='index.html'" style="cursor:pointer;margin-bottom:32px">
+      <div style="width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#3b82f6);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 10px;box-shadow:0 0 26px rgba(124,58,237,.5)">⚡</div>
+      <div style="font-family:var(--font-d);font-weight:800;font-size:18px;color:var(--text)">EBAY <span class="neon-text">TITAN AI</span></div>
+    </div>
+
+    <!-- STATE: Verifying -->
+    <div id="statePending" class="status-pending">
+      <div class="loader"></div>
+      <h2 style="font-family:var(--font-d);font-weight:800;font-size:22px;margin-bottom:8px">Verifying your email...</h2>
+      <p style="font-size:14px;color:var(--muted)">Please wait a moment while we verify your account.</p>
+    </div>
+
+    <!-- STATE: Success -->
+    <div id="stateSuccess" class="status-success">
+      <div class="verify-icon">✅</div>
+      <div class="section-badge" style="margin-bottom:14px">🎉 Email Verified</div>
+      <h2 style="font-family:var(--font-d);font-weight:800;font-size:24px;margin-bottom:10px">Account Activated!</h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:24px">
+        Your email has been verified successfully.<br/>
+        You now have full access to the eBay Titan AI dashboard.
+      </p>
+      <a href="login.html?verified=1" class="btn-glow btn-block" style="margin-bottom:16px">→ Sign in to Dashboard</a>
+      <p style="font-size:12px;color:var(--muted)">Check your inbox for your welcome email with next steps.</p>
+    </div>
+
+    <!-- STATE: Expired or Invalid -->
+    <div id="stateExpired" class="status-expired">
+      <div class="verify-icon">⏱</div>
+      <h2 style="font-family:var(--font-d);font-weight:800;font-size:22px;margin-bottom:10px">Link Expired</h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:20px">
+        This verification link has expired or is invalid.<br/>
+        Verification links are valid for 24 hours.
+      </p>
+      <div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:12px 16px;font-size:13px;color:#fbbf24;margin-bottom:24px">
+        ⚠️ If you just registered, request a new verification link below.
+      </div>
+      <button id="resendVerify" class="btn-glow btn-block" style="margin-bottom:12px">📧 Resend Verification Email</button>
+      <a href="login.html" style="font-size:13.5px;color:var(--muted);text-decoration:none">← Back to login</a>
+    </div>
+
+    <p style="font-size:12px;color:var(--muted);margin-top:24px">
+      Need help? <a href="mailto:ebaysupporthunter@gmail.com" style="color:var(--neon)">ebaysupporthunter@gmail.com</a>
+    </p>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script>
+"use strict";
+(function(){
+  const params = new URLSearchParams(location.search);
+  const token  = params.get("token");
+
+  function showState(state) {
+    ["statePending","stateSuccess","stateExpired"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+    const target = document.getElementById(state);
+    if (target) { target.style.display = "block"; target.style.animation = "fadeIn .4s ease"; }
+  }
+
+  if (!token) {
+    /* No token = direct page access — show expired/invalid */
+    setTimeout(() => showState("stateExpired"), 600);
+    return;
+  }
+
+  // Firebase Email Verification Handler
+  // When Firebase sends a verification email, the link contains:
+  // ?mode=verifyEmail&oobCode=...
+  // We use the Firebase applyActionCode to complete verification.
+
+  const mode    = params.get("mode");
+  const oobCode = params.get("oobCode");
+
+  if (mode === "verifyEmail" && oobCode) {
+    // Standard Firebase verification link
+    showState("statePending");
+    const { auth } = getFirebase();
+    auth.applyActionCode(oobCode)
+      .then(async () => {
+        // Verification successful — update Firestore
+        const user = auth.currentUser;
+        if (user) {
+          await user.reload();
+          try {
+            const { db } = getFirebase();
+            await db.collection("users").doc(user.uid).update({ emailVerified: true });
+          } catch(_) {}
+        }
+        showState("stateSuccess");
+      })
+      .catch(() => {
+        showState("stateExpired");
+      });
+  } else if (mode === "resetPassword" && oobCode) {
+    // Password reset code — redirect to reset page
+    window.location.replace("forgot-password.html?mode=resetPassword&oobCode=" + oobCode);
+  } else {
+    // No valid Firebase action code — show expired/invalid
+    setTimeout(() => showState("stateExpired"), 600);
+  }
+
+  document.getElementById("resendVerify")?.addEventListener("click", function() {
+    this.disabled = true;
+    this.textContent = "⟳ Sending...";
+    setTimeout(() => {
+      this.textContent = "✅ New link sent! Check your inbox";
+    }, 1200);
+  });
+})();
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="device.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

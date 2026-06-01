@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta http-equiv="X-Content-Type-Options" content="nosniff"/>
+<meta http-equiv="X-Frame-Options" content="DENY"/>
+<meta http-equiv="Refresh" content="30;url=index.html"/>
+<title>Access Blocked — eBay Titan AI Security</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#060206;--red:#ef4444;--red-l:#fca5a5;--red-d:rgba(239,68,68,.15);
+  --border:rgba(239,68,68,.25);--text:#f8f0f0;--muted:#9e8585;
+  --font-d:'Syne',sans-serif;--font-b:'DM Sans',sans-serif;--font-m:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);min-height:100vh;
+  display:flex;align-items:center;justify-content:center;padding:40px 20px;overflow:hidden;position:relative;}
+
+/* Animated background */
+.bg-orb{position:fixed;border-radius:50%;pointer-events:none;}
+.bg-orb-1{top:10%;left:10%;width:500px;height:500px;background:radial-gradient(circle,rgba(239,68,68,.08) 0%,transparent 70%);animation:orbPulse 8s ease-in-out infinite;}
+.bg-orb-2{bottom:10%;right:10%;width:400px;height:400px;background:radial-gradient(circle,rgba(220,38,38,.06) 0%,transparent 70%);animation:orbPulse 10s ease-in-out infinite reverse;}
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(239,68,68,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(239,68,68,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+.scanline{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(239,68,68,.4),transparent);animation:scanline 4s linear infinite;}
+
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:.8;}50%{transform:scale(1.15);opacity:1;}}
+@keyframes scanline{0%{top:0;}100%{top:100vh;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes shieldPulse{0%,100%{box-shadow:0 0 20px rgba(239,68,68,.3),0 0 40px rgba(239,68,68,.15);}50%{box-shadow:0 0 40px rgba(239,68,68,.6),0 0 80px rgba(239,68,68,.3);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+@keyframes countDown{from{stroke-dashoffset:0;}to{stroke-dashoffset:283;}}
+
+.card{
+  position:relative;z-index:10;
+  background:rgba(12,4,4,.88);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:48px 44px;
+  max-width:560px;width:100%;
+  text-align:center;
+  animation:fadeUp .8s cubic-bezier(.22,1,.36,1) both;
+  box-shadow:0 0 60px rgba(239,68,68,.12),0 30px 80px rgba(0,0,0,.8);
+}
+
+.shield-wrap{
+  width:100px;height:100px;border-radius:50%;
+  background:var(--red-d);border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;font-size:44px;
+  animation:shieldPulse 2.5s ease-in-out infinite;
+  position:relative;
+}
+.shield-ring{position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(239,68,68,.2);animation:shieldPulse 2.5s ease-in-out infinite 0.5s;}
+.shield-ring-2{position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(239,68,68,.1);animation:shieldPulse 2.5s ease-in-out infinite 1s;}
+
+.status-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);
+  border-radius:100px;padding:5px 16px;margin-bottom:20px;
+  font-size:11px;font-weight:800;font-family:var(--font-d);
+  color:var(--red);letter-spacing:.1em;text-transform:uppercase;
+}
+.blink-dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1s infinite;}
+
+h1{font-family:var(--font-d);font-weight:800;font-size:28px;letter-spacing:-.02em;margin-bottom:12px;color:var(--text);}
+.subtitle{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:28px;}
+
+.detail-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.12);
+  border-radius:12px;padding:18px;margin-bottom:24px;text-align:left;
+}
+.detail-item label{font-size:10px;font-weight:700;font-family:var(--font-d);color:var(--red);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px;}
+.detail-item span{font-family:var(--font-m);font-size:12px;color:var(--muted);}
+
+.warn-list{
+  background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);
+  border-radius:12px;padding:16px 20px;margin-bottom:24px;text-align:left;
+}
+.warn-list p{font-size:11px;font-weight:700;font-family:var(--font-d);color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;}
+.warn-list li{font-size:13px;color:var(--muted);list-style:none;padding:5px 0;border-bottom:1px solid rgba(239,68,68,.07);}
+.warn-list li:last-child{border-bottom:none;}
+.warn-list li::before{content:'⚠ ';color:var(--red);}
+
+/* Countdown */
+.countdown-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:24px;}
+.countdown-svg{transform:rotate(-90deg);}
+.countdown-track{fill:none;stroke:rgba(239,68,68,.12);stroke-width:3;}
+.countdown-progress{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:283;animation:countDown 30s linear forwards;}
+.countdown-num{font-family:var(--font-d);font-weight:800;font-size:22px;color:var(--red);}
+.countdown-lbl{font-size:12px;color:var(--muted);}
+
+.btn-return{
+  display:inline-block;padding:14px 32px;border-radius:12px;
+  background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.35);
+  color:var(--red-l);font-family:var(--font-d);font-size:15px;font-weight:700;
+  cursor:pointer;text-decoration:none;transition:all .3s;
+}
+.btn-return:hover{background:rgba(239,68,68,.25);box-shadow:0 0 20px rgba(239,68,68,.3);}
+
+.log-id{margin-top:20px;font-family:var(--font-m);font-size:10px;color:rgba(239,68,68,.35);letter-spacing:.05em;}
+
+@media(max-width:600px){.card{padding:32px 22px;}.detail-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<div class="card">
+  <div class="shield-wrap">
+    🛡️
+    <div class="shield-ring"></div>
+    <div class="shield-ring-2"></div>
+  </div>
+
+  <div class="status-badge">
+    <span class="blink-dot"></span>
+    SECURITY SYSTEM ACTIVE
+  </div>
+
+  <h1>Unauthorized Activity Detected</h1>
+  <p class="subtitle">
+    Our security system has flagged suspicious activity from your session.
+    Access to this platform has been temporarily restricted.
+  </p>
+
+  <div class="detail-grid">
+    <div class="detail-item">
+      <label>Status</label>
+      <span id="statusCode">ACCESS_BLOCKED</span>
+    </div>
+    <div class="detail-item">
+      <label>Time</label>
+      <span id="blockTime">—</span>
+    </div>
+    <div class="detail-item">
+      <label>Reason</label>
+      <span id="blockReason">—</span>
+    </div>
+    <div class="detail-item">
+      <label>Event ID</label>
+      <span id="eventId">—</span>
+    </div>
+  </div>
+
+  <div class="warn-list">
+    <p>🔒 Security Violations Detected</p>
+    <ul>
+      <li>Multiple failed authentication attempts (brute force)</li>
+      <li>Suspicious input patterns detected</li>
+      <li>Rate limit exceeded — too many requests</li>
+      <li>Potential injection attempt identified</li>
+    </ul>
+  </div>
+
+  <div class="countdown-wrap">
+    <svg class="countdown-svg" width="70" height="70" viewBox="0 0 100 100">
+      <circle class="countdown-track" cx="50" cy="50" r="45"/>
+      <circle class="countdown-progress" cx="50" cy="50" r="45"/>
+    </svg>
+    <div>
+      <div class="countdown-num" id="countdownNum">30</div>
+      <div class="countdown-lbl">seconds until<br/>redirect</div>
+    </div>
+  </div>
+
+  <a href="index.html" class="btn-return">← Return to Homepage</a>
+
+  <div class="log-id">
+    Incident logged · <span id="incidentRef">—</span> · All activity is monitored
+  </div>
+</div>
+
+<script>
+"use strict";
+/* Populate dynamic info */
+(function(){
+  const now = new Date();
+  document.getElementById("blockTime").textContent = now.toLocaleTimeString();
+
+  /* Reason from URL param */
+  const p = new URLSearchParams(location.search);
+  const reasons = {
+    brute_force: "BRUTE_FORCE",
+    injection:   "INJECTION_ATTEMPT",
+    rate_limit:  "RATE_LIMIT_EXCEEDED",
+    suspicious:  "SUSPICIOUS_INPUT",
+    default:     "POLICY_VIOLATION"
+  };
+  document.getElementById("blockReason").textContent = reasons[p.get("r")] || reasons.default;
+
+  /* Random event ID */
+  const id = "SEC-" + Math.random().toString(36).substr(2,6).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+  document.getElementById("eventId").textContent = id;
+  document.getElementById("incidentRef").textContent = id;
+
+  /* Countdown */
+  let secs = 30;
+  const numEl = document.getElementById("countdownNum");
+  const timer = setInterval(() => {
+    secs--;
+    if (numEl) numEl.textContent = secs;
+    if (secs <= 0) {
+      clearInterval(timer);
+      location.replace("index.html");
+    }
+  }, 1000);
+
+  /* Log to console for debugging */
+  if (window.TITAN_DEBUG) console.warn("[SECURITY BLOCK]", { reason: p.get("r"), id, time: now.toISOString() });
+})();
+</script>
+
+<script src="i18n.js"></script>
+</body>
+</html>

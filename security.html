@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Security Policy — eBay Titan AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+.legal-wrap{max-width:820px;margin:0 auto;padding:120px 24px 80px;position:relative;z-index:1;}
+.legal-header{text-align:center;margin-bottom:52px;}
+.legal-meta{font-size:12px;color:var(--muted);margin-top:12px;}
+.legal-body{display:flex;flex-direction:column;gap:28px;}
+.legal-section{padding:28px 32px;border-radius:16px;}
+.legal-section h2{font-family:var(--font-d);font-weight:800;font-size:18px;margin-bottom:14px;color:var(--neon);}
+.legal-section p{font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:10px;}
+.legal-section p:last-child{margin-bottom:0;}
+.legal-section ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+.legal-section li{font-size:14px;color:var(--muted);line-height:1.7;padding-left:18px;position:relative;}
+.legal-section li::before{content:'→';position:absolute;left:0;color:var(--purple);font-size:12px;}
+.legal-section strong{color:var(--text-2);}
+.legal-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:36px;}
+.legal-nav a{padding:7px 18px;border-radius:100px;font-size:12px;font-weight:700;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);color:var(--neon);text-decoration:none;transition:all .25s;}
+.legal-nav a:hover,.legal-nav a.active{background:rgba(124,58,237,.22);}
+.sec-badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.sec-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;
+  background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.25);color:#67e8f9;
+}
+.sec-measure{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 18px;border-radius:10px;
+  background:rgba(124,58,237,.05);border:1px solid rgba(124,58,237,.12);
+}
+.sec-measure-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
+.sec-measure-title{font-family:var(--font-d);font-weight:700;font-size:14px;margin-bottom:4px;color:var(--text-2);}
+.sec-measure-desc{font-size:13px;color:var(--muted);line-height:1.65;}
+.responsible-box{
+  padding:22px 26px;border-radius:14px;
+  background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);
+}
+.responsible-box h3{font-family:var(--font-d);font-weight:800;font-size:16px;color:#6ee7b7;margin-bottom:10px;}
+.responsible-box p{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:8px;}
+.responsible-box p:last-child{margin-bottom:0;}
+</style>
+</head>
+<body>
+<div class="orb-container" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="grid-overlay"></div></div>
+
+<nav style="position:fixed;top:0;left:0;right:0;z-index:1000;height:70px;background:rgba(4,4,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(124,58,237,.15);display:flex;align-items:center;padding:0 28px;justify-content:space-between;">
+  <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+    <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#7c3aed,#3b82f6);display:flex;align-items:center;justify-content:center;font-size:17px">⚡</div>
+    <span style="font-family:var(--font-d);font-weight:800;font-size:17px;color:var(--text)">EBAY <span class="neon-text">TITAN AI</span></span>
+  </a>
+  <a href="index.html" class="btn-ghost" style="font-size:13px;padding:8px 18px">← Back to Home</a>
+</nav>
+
+<div class="legal-wrap">
+  <div class="legal-header">
+    <div class="section-badge">🔐 Security</div>
+    <h1 class="section-title">Security Policy</h1>
+    <p class="legal-meta">Last updated: June 2025 · Enterprise-grade security practices</p>
+  </div>
+
+  <div class="legal-nav">
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="refund.html">Refund Policy</a>
+    <a href="security.html" class="active">Security Policy</a>
+  </div>
+
+  <div class="legal-body">
+
+    <div class="legal-section glass">
+      <h2>🛡️ Our Security Commitment</h2>
+      <p>Security is a core priority at eBay Titan AI. We implement enterprise-grade security measures to protect user accounts, personal data, and platform integrity. This document outlines the technical and operational security controls we have in place.</p>
+      <div class="sec-badge-row">
+        <div class="sec-badge">🔒 HTTPS/TLS</div>
+        <div class="sec-badge">🔑 JWT Auth</div>
+        <div class="sec-badge">🛡️ bcrypt</div>
+        <div class="sec-badge">⚡ Rate Limiting</div>
+        <div class="sec-badge">🚫 XSS Protected</div>
+        <div class="sec-badge">💉 SQL-Injection Safe</div>
+        <div class="sec-badge">🔐 CSRF Protected</div>
+        <div class="sec-badge">📋 Security Logging</div>
+      </div>
+    </div>
+
+    <div class="legal-section glass">
+      <h2>🔑 Authentication Security</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+        <div class="sec-measure">
+          <div class="sec-measure-icon">🔐</div>
+          <div>
+            <div class="sec-measure-title">bcrypt Password Hashing</div>
+            <div class="sec-measure-desc">All passwords are hashed server-side using bcrypt with a work factor of 12. Passwords are <strong>never stored in plaintext</strong> and cannot be reversed. Even if the database were compromised, raw passwords would remain protected.</div>
+          </div>
+        </div>
+        <div class="sec-measure">
+          <div class="sec-measure-icon">🎫</div>
+          <div>
+            <div class="sec-measure-title">JWT Token Authentication</div>
+            <div class="sec-measure-desc">Session authentication uses signed JSON Web Tokens (JWT) with a short expiry window. Tokens are validated on every protected request. Expired or tampered tokens are automatically rejected.</div>
+          </div>
+        </div>
+        <div class="sec-measure">
+          <div class="sec-measure-icon">⏱</div>
+          <div>
+            <div class="sec-measure-title">Session Timeout & Auto-Logout</div>
+            <div class="sec-measure-desc">Sessions expire after 30 minutes of inactivity. Users are warned 60 seconds before expiry and can extend their session. Inactive sessions are automatically terminated to prevent unauthorised access on shared devices.</div>
+          </div>
+        </div>
+        <div class="sec-measure">
+          <div class="sec-measure-icon">📧</div>
+          <div>
+            <div class="sec-measure-title">Email Verification</div>
+            <div class="sec-measure-desc">New accounts require email verification before gaining full dashboard access. Verification links are signed, time-limited (24 hours), and single-use.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal-section glass">
+      <h2>🚫 Attack Prevention</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+        <div class="sec-measure">
+          <div class="sec-measure-icon">🔄</div>
+          <div>
+            <div class="sec-measure-title">Rate Limiting & Brute Force Protection</div>
+            <div class="sec-measure-desc">Login endpoints are rate-limited to <strong>5 attempts per 15-minute window</strong> per IP address. Exceeding this limit triggers automatic blocking and redirects to a security warning page. Failed attempts are logged.</div>
+          </div>
+        </div>
+        <div class="sec-measure">
+          <div class="sec-measure-icon">💉</div>
+          <div>
+            <div class="sec-measure-title">SQL Injection Protection</div>
+            <div class="sec-measure-desc">All database queries use parameterised statements. User input is sanitised and validated before any database interaction. Input containing SQL-like patterns (SELECT, DROP, UNION, etc.) is automatically rejected and logged as suspicious activity.</div>
+          </div>
+        </div>
+        <div class="sec-measure">
+          <div class="sec-measure-icon">🔒</div>
+          <div>
+            <div class="sec-measure-title">XSS (Cross-Site Scripting) Protection</div>
+            <div class="sec-measure-desc">All user-generated content is sanitised before rendering. The platform uses Content Security Policy (CSP) headers to prevent script injection. Input containing HTML tags, JavaScript, or event handlers is rejected.</div>
+          </div>
+        </div>
+        <div class="sec-measure">
+          <div class="sec-measure-icon">🛡️</div>
+          <div>
+            <div class="sec-measure-title">CSRF Protection</div>
+            <div class="sec-measure-desc">All state-changing requests require valid CSRF tokens. Forms include hidden token fields validated server-side. Cross-origin requests from unauthorised domains are blocked.</div>
+          </div>
+        </div>
+        <div class="sec-measure">
+          <div class="sec-measure-icon">🤖</div>
+          <div>
+            <div class="sec-measure-title">Bot & Spam Protection</div>
+            <div class="sec-measure-desc">Registration and login forms include honeypot fields and behavioural analysis to detect automated submissions. Suspicious patterns trigger automatic IP blocking.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal-section glass">
+      <h2>🌐 Transport & Infrastructure Security</h2>
+      <ul>
+        <li>All traffic is encrypted via <strong>HTTPS/TLS 1.3</strong> — HTTP connections are automatically redirected to HTTPS</li>
+        <li>Strict Transport Security (HSTS) headers enforce HTTPS on all connections</li>
+        <li>Secure HTTP headers: X-Content-Type-Options, X-Frame-Options (DENY), Referrer-Policy, Permissions-Policy</li>
+        <li>Cookies are set with <code>HttpOnly</code>, <code>Secure</code>, and <code>SameSite=Strict</code> flags</li>
+        <li>Clickjacking prevented via <code>X-Frame-Options: DENY</code> header</li>
+        <li>MIME-type sniffing prevented via <code>X-Content-Type-Options: nosniff</code></li>
+      </ul>
+    </div>
+
+    <div class="legal-section glass">
+      <h2>📋 Security Monitoring & Incident Response</h2>
+      <ul>
+        <li>All authentication events are logged with timestamp, IP, and user agent</li>
+        <li>Failed login attempts above threshold trigger admin notification</li>
+        <li>Security events are retained for 90 days for investigation purposes</li>
+        <li>Suspicious activity (injection attempts, brute force, anomalous patterns) results in automatic IP blocking</li>
+        <li>We review security logs regularly and act on anomalies promptly</li>
+      </ul>
+      <p>In the event of a security incident affecting user data, we will notify affected users within <strong>72 hours</strong> of becoming aware of the breach, as required by GDPR Article 33.</p>
+    </div>
+
+    <div class="legal-section glass">
+      <h2>🔑 Credential Security Guidance for Users</h2>
+      <p>As a user, you are responsible for keeping your own credentials secure. We recommend:</p>
+      <ul>
+        <li>Use a <strong>unique, strong password</strong> of at least 12 characters for your eBay Titan AI account</li>
+        <li>Never share your account credentials with anyone</li>
+        <li>Store your eBay API keys and Telegram tokens only in your <code>.env</code> file — never in code files</li>
+        <li>Add <code>.env</code> to your <code>.gitignore</code> before creating a Git repository</li>
+        <li>If you believe your account has been compromised, contact us immediately</li>
+        <li>Log out from shared or public devices after use</li>
+      </ul>
+    </div>
+
+    <div class="legal-section glass">
+      <div class="responsible-box">
+        <h3>🔍 Responsible Disclosure</h3>
+        <p>If you discover a security vulnerability in our platform, we appreciate responsible disclosure. Please do not exploit it or disclose it publicly before giving us the opportunity to address it.</p>
+        <p>Contact us at: <a href="mailto:ebaysupporthunter@gmail.com" style="color:#6ee7b7">ebaysupporthunter@gmail.com</a> with the subject line <strong>"Security Vulnerability Report"</strong>. We will acknowledge receipt within 24 hours and work to resolve confirmed issues promptly.</p>
+        <p>We do not offer a bug bounty program at this time, but we sincerely appreciate security researchers who help keep our platform safe.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer style="border-top:1px solid rgba(124,58,237,.12);padding:30px 24px;text-align:center;position:relative;z-index:1;">
+  <p style="font-size:12px;color:var(--muted)">© 2025 eBay Titan AI · <a href="terms.html" style="color:var(--neon)">Terms</a> · <a href="privacy.html" style="color:var(--neon)">Privacy</a> · <a href="refund.html" style="color:var(--neon)">Refunds</a> · <a href="security.html" style="color:var(--neon)">Security</a></p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="device.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

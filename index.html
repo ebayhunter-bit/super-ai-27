@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="eBay Titan AI — Learn to build an AI-powered eBay product research bot. Step-by-step tutorials, Telegram integration, Python automation."/>
+<meta name="keywords" content="eBay dropshipping, AI bot, Telegram, product research, automation"/>
+<meta http-equiv="X-Content-Type-Options" content="nosniff"/>
+<meta http-equiv="X-Frame-Options" content="DENY"/>
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin"/>
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()"/>
+<title>eBay Titan AI — AI-Powered Product Research Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<link rel="stylesheet" href="site.css"/>
+<link rel="stylesheet" href="theme.css"/>
+<link rel="stylesheet" href="mobile-fix.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════ BACKGROUND ═══════════════════════ -->
+<div class="orb-container" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="eBay Titan AI Home">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">EBAY <span class="neon-text">TITAN AI</span></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#features" class="nav-link" data-i18n="nav_features">Features</a>
+      <a href="#how" class="nav-link" data-i18n="nav_how">How It Works</a>
+      <a href="#tutorials" class="nav-link" data-i18n="nav_tutorials">Tutorials</a>
+      <a href="#pricing" class="nav-link" data-i18n="nav_pricing">Pricing</a>
+      <a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <!-- Language Switcher -->
+      <div class="lang-switcher" id="langSwitcher" role="listbox" aria-label="Language selector">
+        <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+          <span id="currentLangFlag">🇺🇸</span>
+          <span id="currentLangCode">EN</span>
+          <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown" role="listbox">
+          <button class="lang-option active" data-lang="en" data-flag="🇺🇸" role="option">🇺🇸 English</button>
+          <button class="lang-option" data-lang="ar" data-flag="🇸🇦" role="option">🇸🇦 العربية</button>
+          <button class="lang-option" data-lang="he" data-flag="🇮🇱" role="option">🇮🇱 עברית</button>
+          <button class="lang-option" data-lang="fr" data-flag="🇫🇷" role="option">🇫🇷 Français</button>
+          <button class="lang-option" data-lang="es" data-flag="🇪🇸" role="option">🇪🇸 Español</button>
+          <button class="lang-option" data-lang="de" data-flag="🇩🇪" role="option">🇩🇪 Deutsch</button>
+        </div>
+      </div>
+      <div class="theme-switcher" id="themeSwitcher"></div>
+      <a href="login.html" class="btn-ghost" data-i18n="nav_login">Login</a>
+      <a href="#pricing" class="btn-glow" data-i18n="nav_cta">Get Access →</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Smart ticker ── -->
+<div id="siteTicker" class="site-ticker" aria-hidden="true">
+  <div class="ticker-live">
+    <span class="ticker-dot"></span>
+    <span class="ticker-live-label">LIVE</span>
+    <span class="ticker-sep">|</span>
+    <b id="tickerScanned" style="color:var(--neon)">0</b>
+    <span style="color:var(--muted);font-size:10.5px">scanned</span>
+    <span class="ticker-sep">|</span>
+    <b id="tickerOnline" style="color:var(--neon)">0</b>
+    <span style="color:var(--muted);font-size:10.5px">online</span>
+  </div>
+  <div class="ticker-track-wrap">
+    <div id="tickerTrack" class="ticker-track"></div>
+  </div>
+  <div class="ticker-right">
+    <button id="tickerSound" class="ticker-sound" title="Sound">🔕</button>
+    <a href="#pricing" class="ticker-cta">Get Access →</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="hero" class="hero-section" style="padding-top:136px">
+  <div class="hero-content">
+    <div class="live-badge">
+      <span class="pulse-dot"></span>
+      <span id="liveCount">0</span> <span data-i18n="hero_badge_text">PRODUCTS FOUND TODAY · SYSTEM ONLINE</span>
+    </div>
+    <h1 class="hero-title fade-up">
+      <span data-i18n="hero_h1_1">The AI That Finds</span><br/>
+      <span class="neon-text" data-i18n="hero_h1_2">Winning eBay Products</span><br/>
+      <span data-i18n="hero_h1_3">While You Sleep</span>
+    </h1>
+    <p class="hero-sub fade-up-d1" data-i18n="hero_sub">
+      Master the complete system — eBay API, Telegram bot, Python automation — and receive profitable product alerts directly to your phone. Built for beginners. Powered by AI.
+    </p>
+    <p class="hero-ar fade-up-d2" id="heroAr">تعلّم كيف تبني بوتًا ذكيًا يجد المنتجات الرابحة على eBay ويرسلها إلى تيليغرام تلقائيًا</p>
+    <div class="hero-ctas fade-up-d3">
+      <a href="#pricing" class="btn-glow btn-lg">View Plans →</a>
+      <a href="#how" class="btn-outline btn-lg" data-i18n="hero_cta2">▶ See How It Works</a>
+    </div>
+    <div class="hero-stats fade-up-d4">
+      <div class="stat-item"><div class="stat-val">27+</div><div class="stat-lbl" data-i18n="stat1">Keywords Tracked</div></div>
+      <div class="stat-item"><div class="stat-val">99.7%</div><div class="stat-lbl" data-i18n="stat2">Uptime</div></div>
+      <div class="stat-item"><div class="stat-val">&lt;2s</div><div class="stat-lbl" data-i18n="stat3">Alert Speed</div></div>
+      <div class="stat-item"><div class="stat-val">2,847+</div><div class="stat-lbl" data-i18n="stat4">Active Members</div></div>
+    </div>
+  </div>
+  <!-- Floating winner card preview -->
+  <div class="hero-card-float" aria-hidden="true">
+    <div class="tg-card mini">
+      <div class="tg-header"><div class="tg-avatar">⚡</div><div><div class="tg-name">eBay Titan Bot</div><div class="tg-time">Just now</div></div><div class="tg-check">✓✓</div></div>
+      <div class="tg-body">
+        <div class="winner-label" style="color:#f59e0b;border-color:#f59e0b44;background:#f59e0b11">🔥 ULTRA WINNER</div>
+        <div class="tg-product">Electric Posture Corrector Belt Pro</div>
+        <div class="score-ring"><div class="score-inner" style="color:#f59e0b">94</div></div>
+        <div class="tg-stats-grid">
+          <div><span>💰</span><b>$18.99</b></div><div><span>📦</span><b>342 sold</b></div>
+          <div><span>👀</span><b>891 watching</b></div><div><span>📈</span><b>+28% week</b></div>
+        </div>
+        <div class="tg-profit">Est. Profit: <strong style="color:#6ee7b7">$22–$28</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ TRUST BAR ═══════════════════════ -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">🔒 <span data-i18n="trust1">Official eBay Browse API</span></div>
+    <div class="trust-sep">·</div>
+    <div class="trust-item">✅ <span data-i18n="trust2">No Scraping — No Bans</span></div>
+    <div class="trust-sep">·</div>
+    <div class="trust-item">💳 <span data-i18n="trust3">PayPal Secured Checkout</span></div>
+    <div class="trust-sep">·</div>
+    <div class="trust-item">🌍 <span data-i18n="trust4">6 Languages Supported</span></div>
+    <div class="trust-sep">·</div>
+    <div class="trust-item">⚡ <span data-i18n="trust5">Instant Access After Payment</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FEATURES ═══════════════════════ -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">⚡ <span data-i18n="feat_badge">Platform Features</span></div>
+      <h2 class="section-title"><span data-i18n="feat_h2a">Everything You Need to</span><br/><span class="neon-text" data-i18n="feat_h2b">Dominate eBay Dropshipping</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card glass" data-color="#7c3aed">
+        <div class="feat-icon" style="background:rgba(124,58,237,.15);border-color:rgba(124,58,237,.3)">🤖</div>
+        <h3 data-i18n="f1_title">AI-Powered Scoring</h3>
+        <p data-i18n="f1_desc">Every product gets an intelligent score based on sales velocity, watchcount, seller rating, and profit margin.</p>
+      </div>
+      <div class="feat-card glass" data-color="#3b82f6">
+        <div class="feat-icon" style="background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.3)">📱</div>
+        <h3 data-i18n="f2_title">Instant Telegram Alerts</h3>
+        <p data-i18n="f2_desc">Winners delivered straight to your Telegram in real-time. Beautiful formatted cards with all the data you need.</p>
+      </div>
+      <div class="feat-card glass" data-color="#10b981">
+        <div class="feat-icon" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3)">🔑</div>
+        <h3 data-i18n="f3_title">eBay Browse API</h3>
+        <p data-i18n="f3_desc">Official OAuth-authenticated API integration — no scraping, no bans. Sustainable and scalable for long-term use.</p>
+      </div>
+      <div class="feat-card glass" data-color="#f59e0b">
+        <div class="feat-icon" style="background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.3)">🛡️</div>
+        <h3 data-i18n="f4_title">VERO Brand Filter</h3>
+        <p data-i18n="f4_desc">Automatic filtering of trademarked brands and blocked terms to keep your eBay account safe from strikes.</p>
+      </div>
+      <div class="feat-card glass" data-color="#ec4899">
+        <div class="feat-icon" style="background:rgba(236,72,153,.15);border-color:rgba(236,72,153,.3)">⚡</div>
+        <h3 data-i18n="f5_title">Multi-Keyword Scanning</h3>
+        <p data-i18n="f5_desc">27 curated keywords across 6 hot niches: health, pets, kitchen, car accessories, home office, and fitness.</p>
+      </div>
+      <div class="feat-card glass" data-color="#a78bfa">
+        <div class="feat-icon" style="background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.3)">📊</div>
+        <h3 data-i18n="f6_title">Smart Database</h3>
+        <p data-i18n="f6_desc">Auto-deduplicating JSON database tracks seen items. Automatically cleans itself at 3,000 entries.</p>
+      </div>
+      <div class="feat-card glass" data-color="#06b6d4">
+        <div class="feat-icon" style="background:rgba(6,182,212,.15);border-color:rgba(6,182,212,.3)">🎯</div>
+        <h3 data-i18n="f7_title">Tiered Winner Labels</h3>
+        <p data-i18n="f7_desc">Products rated as HOT, FIRE, or ULTRA WINNER based on composite AI scores — know exactly what to list.</p>
+      </div>
+      <div class="feat-card glass" data-color="#f97316">
+        <div class="feat-icon" style="background:rgba(249,115,22,.15);border-color:rgba(249,115,22,.3)">📚</div>
+        <h3 data-i18n="f8_title">Step-by-Step Tutorials</h3>
+        <p data-i18n="f8_desc">Complete beginner-friendly guides with screenshots, commands, and error-fixing support in 6 languages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ HOW IT WORKS ═══════════════════════ -->
+<section id="how" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">📋 <span data-i18n="how_badge">Process</span></div>
+      <h2 class="section-title"><span data-i18n="how_h2a">From Zero to</span> <span class="neon-text" data-i18n="how_h2b">Automated Income</span><br/><span data-i18n="how_h2c">in 6 Steps</span></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card glass">
+        <div class="step-num">01</div>
+        <div class="step-icon">🎓</div>
+        <h3 data-i18n="s1_title">Join the Platform</h3>
+        <p data-i18n="s1_desc">Pay once, get lifetime access to all tutorials, guides, and the AI mentor assistant.</p>
+        <div class="step-langs"><span data-i18n="s1_en">Join & Access</span><span class="rtl-label">انضم وادفع مرة واحدة</span></div>
+      </div>
+      <div class="step-card glass">
+        <div class="step-num">02</div>
+        <div class="step-icon">🔑</div>
+        <h3 data-i18n="s2_title">Get Your API Keys</h3>
+        <p data-i18n="s2_desc">Follow our guide to create an eBay developer account and generate OAuth credentials.</p>
+        <div class="step-langs"><span data-i18n="s2_en">Get API Keys</span><span class="rtl-label">احصل على مفاتيح API</span></div>
+      </div>
+      <div class="step-card glass">
+        <div class="step-num">03</div>
+        <div class="step-icon">🤖</div>
+        <h3 data-i18n="s3_title">Create Telegram Bot</h3>
+        <p data-i18n="s3_desc">Use BotFather to create your Telegram bot in 60 seconds. Get your token and Chat ID.</p>
+        <div class="step-langs"><span data-i18n="s3_en">Setup Bot</span><span class="rtl-label">أنشئ بوت تيليغرام</span></div>
+      </div>
+      <div class="step-card glass">
+        <div class="step-num">04</div>
+        <div class="step-icon">💻</div>
+        <h3 data-i18n="s4_title">Install & Configure</h3>
+        <p data-i18n="s4_desc">Install Python, VSCode, and required packages. Set up your .env file with all credentials.</p>
+        <div class="step-langs"><span data-i18n="s4_en">Install & Config</span><span class="rtl-label">ثبّت وهيّئ البيئة</span></div>
+      </div>
+      <div class="step-card glass">
+        <div class="step-num">05</div>
+        <div class="step-icon">🚀</div>
+        <h3 data-i18n="s5_title">Run the Bot</h3>
+        <p data-i18n="s5_desc">Execute the Python script. Your bot starts scanning 27 keywords across eBay every cycle.</p>
+        <div class="step-langs"><span data-i18n="s5_en">Launch Bot</span><span class="rtl-label">شغّل البوت</span></div>
+      </div>
+      <div class="step-card glass">
+        <div class="step-num">06</div>
+        <div class="step-icon">💰</div>
+        <h3 data-i18n="s6_title">Receive Winners</h3>
+        <p data-i18n="s6_desc">Profitable products land in your Telegram with full analysis. List them and start selling.</p>
+        <div class="step-langs"><span data-i18n="s6_en">Profit!</span><span class="rtl-label">استلم المنتجات الرابحة</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ TUTORIALS ═══════════════════════ -->
+<section id="tutorials" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">📚 <span data-i18n="tut_badge">Tutorials</span></div>
+      <h2 class="section-title"><span data-i18n="tut_h2a">Complete Setup Guide</span><br/><span class="neon-text" data-i18n="tut_h2b">Step by Step</span></h2>
+      <p class="section-sub" data-i18n="tut_sub">دليل شامل خطوة بخطوة بست لغات</p>
+    </div>
+    <div class="tut-layout">
+      <!-- Sidebar -->
+      <nav class="tut-sidebar glass" aria-label="Tutorial navigation">
+        <button class="tut-nav-btn active" data-tut="0">
+          <span class="tut-nav-badge">STEP 1</span>
+          <span>🔑 <span data-i18n="t1_title">eBay API Keys</span></span>
+        </button>
+        <button class="tut-nav-btn" data-tut="1">
+          <span class="tut-nav-badge">STEP 2</span>
+          <span>💻 <span data-i18n="t2_title">Install VSCode</span></span>
+        </button>
+        <button class="tut-nav-btn" data-tut="2">
+          <span class="tut-nav-badge">STEP 3</span>
+          <span>🐍 <span data-i18n="t3_title">Install Python</span></span>
+        </button>
+        <button class="tut-nav-btn" data-tut="3">
+          <span class="tut-nav-badge">STEP 4</span>
+          <span>📦 <span data-i18n="t4_title">Python Packages</span></span>
+        </button>
+        <button class="tut-nav-btn" data-tut="4">
+          <span class="tut-nav-badge">STEP 5</span>
+          <span>📱 <span data-i18n="t5_title">Telegram Bot</span></span>
+        </button>
+        <button class="tut-nav-btn" data-tut="5">
+          <span class="tut-nav-badge">STEP 6</span>
+          <span>📄 <span data-i18n="t6_title">.env File</span></span>
+        </button>
+        <button class="tut-nav-btn" data-tut="6">
+          <span class="tut-nav-badge">STEP 7</span>
+          <span>🚀 <span data-i18n="t7_title">Run the Bot</span></span>
+        </button>
+        <button class="tut-nav-btn" data-tut="7">
+          <span class="tut-nav-badge">FIX</span>
+          <span>🔧 <span data-i18n="t8_title">Common Errors</span></span>
+        </button>
+      </nav>
+      <!-- Content panels -->
+      <div class="tut-content">
+        <!-- Tutorial 0: eBay API -->
+        <div class="tut-panel active" data-panel="0">
+          <div class="tut-panel-header glass">
+            <div class="tut-panel-title"><span class="section-badge">STEP 1</span><h3>🔑 Getting eBay API Keys</h3></div>
+            <div class="tut-ar-title">الحصول على مفاتيح eBay API</div>
+          </div>
+          <div class="tut-steps">
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Go to <strong>developer.ebay.com</strong> and sign in with your regular eBay account (or create a free developer account).</div>
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Navigate to <strong>My Account → Application Access Keys</strong> and select the <strong>Production</strong> environment.</div>
+            <div class="tut-step warn"><span class="step-icon-sm">⚠</span><strong>Warning:</strong> Never share your App ID or Client Secret. Store them only in a <code>.env</code> file that is never committed to GitHub.</div>
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Click <strong>"Generate App Credentials"</strong>. Copy both <code>App ID</code> and <code>Client Secret</code>.</div>
+            <div class="tut-step code-block">
+              <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash — .env file</span><button class="copy-btn" data-code="APP_ID=YourName-BotApp-PRD-xxxxxxxxx-xxxxxxxx&#10;SECRET=PRD-xxxxxxxxxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">Copy</button></div>
+              <pre><span class="c-comment"># Your credentials will look like this:</span>
+<span class="c-var">APP_ID</span>=<span class="c-val">YourName-BotApp-PRD-xxxxxxxxx-xxxxxxxx</span>
+<span class="c-var">SECRET</span>=<span class="c-val">PRD-xxxxxxxxxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</span></pre>
+            </div>
+            <div class="tut-step security"><span class="step-icon-sm">🔒</span><strong>Security Tip:</strong> Enable IP restrictions in your eBay developer console to lock credentials to your server's IP address.</div>
+            <div class="tut-step ar-note" dir="rtl">📌 بعد نسخ البيانات، احفظها في ملف <code>.env</code> — لا تضعها مباشرة في كود Python.</div>
+          </div>
+        </div>
+        <!-- Tutorial 1: VSCode -->
+        <div class="tut-panel" data-panel="1">
+          <div class="tut-panel-header glass">
+            <div class="tut-panel-title"><span class="section-badge">STEP 2</span><h3>💻 Installing VSCode</h3></div>
+            <div class="tut-ar-title">تثبيت محرر الكود VSCode</div>
+          </div>
+          <div class="tut-steps">
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Visit <strong>code.visualstudio.com</strong> and download the installer for your operating system (Windows / macOS / Linux).</div>
+            <div class="tut-step code-block">
+              <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash — Linux</span><button class="copy-btn" data-code="sudo apt update&#10;sudo apt install code">Copy</button></div>
+              <pre><span class="c-comment"># Windows / Mac: use the downloaded installer</span>
+<span class="c-comment"># Ubuntu / Debian:</span>
+<span class="c-cmd">sudo apt update</span>
+<span class="c-cmd">sudo apt install code</span></pre>
+            </div>
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Open VSCode → Press <kbd>Ctrl+Shift+X</kbd> → Search <strong>"Python"</strong> → Click <strong>Install</strong>. Also install <strong>Pylance</strong> for autocomplete.</div>
+            <div class="tut-step warn"><span class="step-icon-sm">⚠</span><strong>Important:</strong> Always open your project <em>folder</em> in VSCode (File → Open Folder), not just a single file.</div>
+            <div class="tut-step success"><span class="step-icon-sm">✅</span>VSCode is now configured and ready for Python development.</div>
+          </div>
+        </div>
+        <!-- Tutorial 2: Python -->
+        <div class="tut-panel" data-panel="2">
+          <div class="tut-panel-header glass">
+            <div class="tut-panel-title"><span class="section-badge">STEP 3</span><h3>🐍 Installing Python</h3></div>
+            <div class="tut-ar-title">تثبيت Python 3.10+</div>
+          </div>
+          <div class="tut-steps">
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Download <strong>Python 3.10 or newer</strong> from <strong>python.org/downloads</strong> and run the installer.</div>
+            <div class="tut-step warn"><span class="step-icon-sm">⚠</span><strong>Critical — Windows only:</strong> On the first installer screen, check the box <em>"Add Python to PATH"</em> before clicking Install Now. If you miss this, Python commands won't work in your terminal.</div>
+            <div class="tut-step code-block">
+              <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash — verify</span><button class="copy-btn" data-code="python --version&#10;python -m pip install --upgrade pip">Copy</button></div>
+              <pre><span class="c-comment"># Verify installation:</span>
+<span class="c-cmd">python --version</span>
+<span class="c-out"># Expected: Python 3.10.x or higher</span>
+
+<span class="c-comment"># Upgrade pip:</span>
+<span class="c-cmd">python -m pip install --upgrade pip</span></pre>
+            </div>
+            <div class="tut-step success"><span class="step-icon-sm">✅</span>If you see a version number like <code>Python 3.11.4</code>, you're ready for the next step.</div>
+            <div class="tut-step ar-note" dir="rtl">💡 إذا لم يعمل أمر <code>python</code> جرّب <code>python3</code> على macOS/Linux</div>
+          </div>
+        </div>
+        <!-- Tutorial 3: Packages -->
+        <div class="tut-panel" data-panel="3">
+          <div class="tut-panel-header glass">
+            <div class="tut-panel-title"><span class="section-badge">STEP 4</span><h3>📦 Installing Python Packages</h3></div>
+            <div class="tut-ar-title">تثبيت مكتبات Python المطلوبة</div>
+          </div>
+          <div class="tut-steps">
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Open your terminal inside VSCode (<kbd>Ctrl+`</kbd>) and run the following command:</div>
+            <div class="tut-step code-block">
+              <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash</span><button class="copy-btn" data-code="pip install requests python-dotenv python-telegram-bot schedule">Copy</button></div>
+              <pre><span class="c-cmd">pip install requests python-dotenv python-telegram-bot schedule</span></pre>
+            </div>
+            <div class="tut-step success"><span class="step-icon-sm">✅</span>You should see <code>Successfully installed</code> for all four packages.</div>
+            <div class="tut-step code-block">
+              <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash — verify</span><button class="copy-btn" data-code="pip list">Copy</button></div>
+              <pre><span class="c-comment"># Confirm packages are installed:</span>
+<span class="c-cmd">pip list</span></pre>
+            </div>
+            <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>Error: "Microsoft Visual C++ required"?</strong> Download the Visual C++ Build Tools from <strong>visualstudio.microsoft.com/visual-cpp-build-tools</strong> and re-run the pip command.</div>
+            <div class="tut-step warn"><span class="step-icon-sm">⚠</span>On macOS/Linux, use <code>pip3</code> instead of <code>pip</code> if the command is not found.</div>
+          </div>
+        </div>
+        <!-- Tutorial 4: Telegram -->
+        <div class="tut-panel" data-panel="4">
+          <div class="tut-panel-header glass">
+            <div class="tut-panel-title"><span class="section-badge">STEP 5</span><h3>📱 Creating a Telegram Bot</h3></div>
+            <div class="tut-ar-title">إنشاء بوت تيليغرام عبر BotFather</div>
+          </div>
+          <div class="tut-steps">
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Open Telegram and search for <strong>@BotFather</strong> (the official verified bot with a blue checkmark).</div>
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Send <code>/newbot</code> and follow the prompts. Choose a name and a username (must end in <code>bot</code>).</div>
+            <div class="tut-step code-block">
+              <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">Telegram conversation</span></div>
+              <pre><span class="c-comment">You:</span> <span class="c-cmd">/newbot</span>
+<span class="c-comment">BotFather:</span> <span class="c-out">Alright, a new bot. How are we going to call it?</span>
+<span class="c-comment">You:</span> <span class="c-val">eBay Winner Bot</span>
+<span class="c-comment">BotFather:</span> <span class="c-out">Good. Now let's choose a username...</span>
+<span class="c-comment">You:</span> <span class="c-val">EbayWinnerAlert_bot</span>
+<span class="c-comment">BotFather:</span> <span class="c-out">Done! Your bot token:</span>
+<span class="c-warn">5839201047:AAHxxxxxxxxxxxxxxxxxxxxxxxxxx</span></pre>
+            </div>
+            <div class="tut-step warn"><span class="step-icon-sm">⚠</span><strong>Your bot token is a password.</strong> Never share it, never commit it to GitHub, never paste it in chat.</div>
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>To get your <strong>Chat ID</strong>: Search Telegram for <strong>@userinfobot</strong> and send <code>/start</code>. It will reply with your numeric ID.</div>
+            <div class="tut-step security"><span class="step-icon-sm">🔒</span><strong>Tip:</strong> Create a private Telegram channel, add your bot as admin, and use the channel ID for receiving alerts.</div>
+            <div class="tut-step ar-note" dir="rtl">📌 احفظ الـ Token والـ Chat ID — ستحتاجهما في الخطوة التالية لملف <code>.env</code></div>
+          </div>
+        </div>
+        <!-- Tutorial 5: .env -->
+        <div class="tut-panel" data-panel="5">
+          <div class="tut-panel-header glass">
+            <div class="tut-panel-title"><span class="section-badge">STEP 6</span><h3>📄 Creating the .env File</h3></div>
+            <div class="tut-ar-title">إنشاء ملف البيئة .env</div>
+          </div>
+          <div class="tut-steps">
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>In your project root folder, create a new file named exactly <code>.env</code> (including the dot at the start).</div>
+            <div class="tut-step code-block">
+              <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">.env — template</span><button class="copy-btn" data-code="APP_ID=YourEbayAppID-PRD-xxxxxxxxx&#10;SECRET=PRD-xxxxxxxxxxxxxxxxxxxxxxxx&#10;TELEGRAM_TOKEN=YOUR_BOT_TOKEN_HERE&#10;CHAT_ID=YOUR_TELEGRAM_CHAT_ID">Copy</button></div>
+              <pre><span class="c-var">APP_ID</span>=<span class="c-val">YourEbayAppID-PRD-xxxxxxxxx</span>
+<span class="c-var">SECRET</span>=<span class="c-val">PRD-xxxxxxxxxxxxxxxxxxxxxxxx</span>
+<span class="c-var">TELEGRAM_TOKEN</span>=<span class="c-val">YOUR_BOT_TOKEN_HERE</span>
+<span class="c-var">CHAT_ID</span>=<span class="c-val">YOUR_TELEGRAM_CHAT_ID</span></pre>
+            </div>
+            <div class="tut-step warn"><span class="step-icon-sm">⚠</span><strong>CRITICAL:</strong> Add <code>.env</code> to your <code>.gitignore</code> file immediately. This prevents credentials from being pushed to GitHub.</div>
+            <div class="tut-step code-block">
+              <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash — .gitignore</span><button class="copy-btn" data-code="echo '.env' >> .gitignore&#10;echo '__pycache__/' >> .gitignore&#10;echo 'seen_items.json' >> .gitignore">Copy</button></div>
+              <pre><span class="c-cmd">echo '.env' >> .gitignore</span>
+<span class="c-cmd">echo '__pycache__/' >> .gitignore</span>
+<span class="c-cmd">echo 'seen_items.json' >> .gitignore</span></pre>
+            </div>
+            <div class="tut-step security"><span class="step-icon-sm">🔒</span>When deploying to <strong>Railway.app</strong>, add credentials as <em>environment variables</em> in the Railway dashboard — never in your code files.</div>
+          </div>
+        </div>
+        <!-- Tutorial 6: Run -->
+        <div class="tut-panel" data-panel="6">
+          <div class="tut-panel-header glass">
+            <div class="tut-panel-title"><span class="section-badge">STEP 7</span><h3>🚀 Running the Bot</h3></div>
+            <div class="tut-ar-title">تشغيل البوت والبدء في استلام المنتجات</div>
+          </div>
+          <div class="tut-steps">
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Make sure your <code>.env</code> file is complete and all packages from Step 4 are installed.</div>
+            <div class="tut-step code-block">
+              <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash</span><button class="copy-btn" data-code="cd /path/to/your/bot&#10;python bot.py">Copy</button></div>
+              <pre><span class="c-comment"># Navigate to your project folder:</span>
+<span class="c-cmd">cd /path/to/your/bot</span>
+
+<span class="c-comment"># Start the bot:</span>
+<span class="c-cmd">python bot.py</span></pre>
+            </div>
+            <div class="tut-step success"><span class="step-icon-sm">✅</span>Expected output in your terminal:</div>
+            <div class="tut-step code-block">
+              <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">terminal output</span></div>
+              <pre><span class="c-out">[INFO] eBay Titan Bot v3 Starting...</span>
+<span class="c-out">[INFO] OAuth token acquired ✓</span>
+<span class="c-out">[INFO] Scanning keyword: posture corrector...</span>
+<span class="c-warn">[WINNER] 🔥 Electric Posture Belt (Score: 87)</span>
+<span class="c-out">[INFO] Telegram alert sent ✓</span></pre>
+            </div>
+            <div class="tut-step info"><span class="step-icon-sm">ℹ</span>For 24/7 operation without keeping your PC on, deploy to <strong>Railway.app</strong> (free tier available). A complete Railway deployment guide is included in your dashboard downloads.</div>
+            <div class="tut-step warn"><span class="step-icon-sm">⚠</span>If the bot runs but never sends anything, temporarily lower the score threshold in the config to <code>30</code> to confirm the bot is working, then raise it back.</div>
+          </div>
+        </div>
+        <!-- Tutorial 7: Errors -->
+        <div class="tut-panel" data-panel="7">
+          <div class="tut-panel-header glass">
+            <div class="tut-panel-title"><span class="section-badge">FIX</span><h3>🔧 Common Errors &amp; Fixes</h3></div>
+            <div class="tut-ar-title">الأخطاء الشائعة وطريقة إصلاحها</div>
+          </div>
+          <div class="tut-steps">
+            <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>SyntaxError: invalid syntax</strong><br/>Cause: Smart/curly quotes (", ") in your code from copy-pasting. Fix: Always copy commands directly from this platform — never retype them manually.</div>
+            <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>ModuleNotFoundError: No module named 'requests'</strong><br/>Fix: Run <code>pip install requests</code> in your terminal. Use <code>pip3</code> on macOS/Linux.</div>
+            <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>401 Unauthorized from eBay API</strong><br/>Fix: Your <code>APP_ID</code> or <code>SECRET</code> is incorrect. Re-copy them from <strong>developer.ebay.com</strong> exactly as shown — no spaces.</div>
+            <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>telegram.error.Unauthorized</strong><br/>Fix: Your <code>TELEGRAM_TOKEN</code> is invalid or revoked. Run <code>/token</code> in BotFather to regenerate it, then update your <code>.env</code> file.</div>
+            <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>Bot runs but never sends products</strong><br/>Cause: Score threshold too high. Fix: Temporarily set <code>MIN_SCORE = 30</code> to test that alerts work, then increase the threshold to your desired level.</div>
+            <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>FileNotFoundError: .env not found</strong><br/>Fix: Make sure <code>.env</code> is in the same folder as <code>bot.py</code>. The dot at the start is part of the filename.</div>
+            <div class="tut-step warn"><span class="step-icon-sm">⚠</span><strong>eBay API Quota:</strong> The free tier allows ~5,000 calls/day. With 27 keywords this is well within limits for normal 24/7 operation.</div>
+            <div class="tut-step ar-note" dir="rtl">💡 أي خطأ لم تجد حله هنا؟ اسأل مساعد الذكاء الاصطناعي في لوحة التحكم — يجيب على جميع الأسئلة بالعربية والإنجليزية.</div>
+          </div>
+        </div>
+        <!-- Nav -->
+        <div class="tut-nav-btns">
+          <button class="btn-ghost tut-prev" id="tutPrev">← <span data-i18n="prev">Previous</span></button>
+          <span class="tut-counter"><span id="tutCurrent">1</span> / 8</span>
+          <button class="btn-glow tut-next" id="tutNext"><span data-i18n="next">Next</span> →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ WINNER CARDS ═══════════════════════ -->
+<section id="winners" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">📱 <span data-i18n="win_badge">Live Alerts</span></div>
+      <h2 class="section-title"><span data-i18n="win_h2a">Real Winner Alerts</span><br/><span class="neon-text" data-i18n="win_h2b">Sent to Your Telegram</span></h2>
+      <p class="section-sub" data-i18n="win_sub">هذه أمثلة حقيقية للمنتجات الرابحة التي يرسلها البوت</p>
+    </div>
+    <div class="winners-grid">
+      <div class="tg-card glass float-1">
+        <div class="tg-header"><div class="tg-avatar">⚡</div><div><div class="tg-name">eBay Titan Bot</div><div class="tg-time">2 min ago</div></div><div class="tg-check">✓✓</div></div>
+        <div class="tg-body">
+          <div class="winner-label" style="color:#f59e0b;border-color:#f59e0b44;background:#f59e0b11">🔥 ULTRA WINNER</div>
+          <div class="tg-score-row">
+            <div class="tg-product">Electric Posture Corrector Belt Pro</div>
+            <div class="score-ring" style="--score-color:#f59e0b;--score:94"><div class="score-inner" style="color:#f59e0b">94</div></div>
+          </div>
+          <div class="tg-stats-grid">
+            <div><span>💰</span><b>$18.99</b></div><div><span>📦</span><b>342 sold</b></div>
+            <div><span>👀</span><b>891 watching</b></div><div><span>📈</span><b>+28% week</b></div>
+          </div>
+          <div class="tg-footer">
+            <div><div class="tg-footer-label">Est. Profit</div><div class="tg-profit-val">$22–$28</div></div>
+            <div style="text-align:right"><div class="tg-footer-label">Seller ⭐99.7%</div><div class="tg-seller">@techmart_store</div></div>
+          </div>
+          <div class="tg-category">📂 Health &amp; Posture</div>
+        </div>
+      </div>
+      <div class="tg-card glass float-2">
+        <div class="tg-header"><div class="tg-avatar">⚡</div><div><div class="tg-name">eBay Titan Bot</div><div class="tg-time">8 min ago</div></div><div class="tg-check">✓✓</div></div>
+        <div class="tg-body">
+          <div class="winner-label" style="color:#ef4444;border-color:#ef444444;background:#ef444411">⚡ FIRE</div>
+          <div class="tg-score-row">
+            <div class="tg-product">Auto Dog Water Fountain USB Dispenser</div>
+            <div class="score-ring" style="--score-color:#ef4444;--score:87"><div class="score-inner" style="color:#ef4444">87</div></div>
+          </div>
+          <div class="tg-stats-grid">
+            <div><span>💰</span><b>$12.49</b></div><div><span>📦</span><b>218 sold</b></div>
+            <div><span>👀</span><b>567 watching</b></div><div><span>📈</span><b>+41% week</b></div>
+          </div>
+          <div class="tg-footer">
+            <div><div class="tg-footer-label">Est. Profit</div><div class="tg-profit-val">$14–$19</div></div>
+            <div style="text-align:right"><div class="tg-footer-label">Seller ⭐98.9%</div><div class="tg-seller">@petsupply_hub</div></div>
+          </div>
+          <div class="tg-category">📂 Pet Accessories</div>
+        </div>
+      </div>
+      <div class="tg-card glass float-3">
+        <div class="tg-header"><div class="tg-avatar">⚡</div><div><div class="tg-name">eBay Titan Bot</div><div class="tg-time">15 min ago</div></div><div class="tg-check">✓✓</div></div>
+        <div class="tg-body">
+          <div class="winner-label" style="color:#7c3aed;border-color:#7c3aed44;background:#7c3aed11">🔥 HOT</div>
+          <div class="tg-score-row">
+            <div class="tg-product">Magnetic Phone Holder Dashboard Mount</div>
+            <div class="score-ring" style="--score-color:#7c3aed;--score:91"><div class="score-inner" style="color:#7c3aed">91</div></div>
+          </div>
+          <div class="tg-stats-grid">
+            <div><span>💰</span><b>$8.99</b></div><div><span>📦</span><b>509 sold</b></div>
+            <div><span>👀</span><b>1,203 watching</b></div><div><span>📈</span><b>+19% week</b></div>
+          </div>
+          <div class="tg-footer">
+            <div><div class="tg-footer-label">Est. Profit</div><div class="tg-profit-val">$10–$15</div></div>
+            <div style="text-align:right"><div class="tg-footer-label">Seller ⭐99.4%</div><div class="tg-seller">@car_gadgets_pro</div></div>
+          </div>
+          <div class="tg-category">📂 Car Accessories</div>
+        </div>
+      </div>
+      <div class="tg-card glass float-1">
+        <div class="tg-header"><div class="tg-avatar">⚡</div><div><div class="tg-name">eBay Titan Bot</div><div class="tg-time">22 min ago</div></div><div class="tg-check">✓✓</div></div>
+        <div class="tg-body">
+          <div class="winner-label" style="color:#10b981;border-color:#10b98144;background:#10b98111">✅ WINNER</div>
+          <div class="tg-score-row">
+            <div class="tg-product">LED Desk Lamp Eye-Care Wireless Charging</div>
+            <div class="score-ring" style="--score-color:#10b981;--score:82"><div class="score-inner" style="color:#10b981">82</div></div>
+          </div>
+          <div class="tg-stats-grid">
+            <div><span>💰</span><b>$24.99</b></div><div><span>📦</span><b>183 sold</b></div>
+            <div><span>👀</span><b>445 watching</b></div><div><span>📈</span><b>+34% week</b></div>
+          </div>
+          <div class="tg-footer">
+            <div><div class="tg-footer-label">Est. Profit</div><div class="tg-profit-val">$18–$25</div></div>
+            <div style="text-align:right"><div class="tg-footer-label">Seller ⭐99.1%</div><div class="tg-seller">@homeofficegear</div></div>
+          </div>
+          <div class="tg-category">📂 Home Office</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ LIVE INTELLIGENCE ═══════════════════════ -->
+<section id="intelligence" class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-badge"><span class="ticker-dot"></span> Live Intelligence</div>
+      <h2 class="section-title">Real-Time <span class="neon-text">AI Scanner</span></h2>
+      <p class="section-sub">Watch the AI detect winning products live — the same engine running 24/7 for our members.</p>
+    </div>
+    <!-- ═══ INTERACTIVE SCANNER V2 ═══ -->
+    <div class="scanner-v2 glass reveal">
+      <div class="sv2-top">
+        <div class="sv2-title-row">
+          <span class="sv2-radar-mini"><span class="sv2-radar-sweep"></span></span>
+          <div>
+            <div class="sv2-title">Titan AI Product Scanner</div>
+            <div class="sv2-sub">Enter any product keyword — get an instant AI intelligence report</div>
+          </div>
+          <div class="sv2-quota" id="sv2Quota">3 free scans today</div>
+        </div>
+        <div class="sv2-input-row">
+          <div class="sv2-input-wrap">
+            <span class="sv2-input-icon">🔍</span>
+            <input type="text" id="sv2Input" class="sv2-input" placeholder="e.g. posture corrector, dog fountain, car mount..." autocomplete="off" enterkeyhint="search" maxlength="60"/>
+          </div>
+          <button class="sv2-btn" id="sv2Btn"><span id="sv2BtnText">⚡ Run AI Scan</span></button>
+        </div>
+        <div class="sv2-chips" id="sv2Chips">
+          <button class="sv2-chip" data-kw="posture corrector">posture corrector</button>
+          <button class="sv2-chip" data-kw="dog water fountain">dog fountain</button>
+          <button class="sv2-chip" data-kw="magnetic car mount">car mount</button>
+          <button class="sv2-chip" data-kw="led desk lamp">led lamp</button>
+          <button class="sv2-chip" data-kw="resistance bands">resistance bands</button>
+        </div>
+      </div>
+
+      <!-- AI processing sequence -->
+      <div class="sv2-process" id="sv2Process" style="display:none">
+        <div class="sv2-radar-big">
+          <div class="sv2-radar-ring r1"></div>
+          <div class="sv2-radar-ring r2"></div>
+          <div class="sv2-radar-ring r3"></div>
+          <div class="sv2-radar-sweep-big"></div>
+          <div class="sv2-radar-core"></div>
+        </div>
+        <div class="sv2-steps" id="sv2Steps"></div>
+        <div class="sv2-progress-track"><div class="sv2-progress-fill" id="sv2ProgFill"></div></div>
+      </div>
+
+      <!-- Results -->
+      <div class="sv2-results" id="sv2Results" style="display:none">
+        <div class="sv2-results-head">
+          <span class="sv2-results-kw" id="sv2ResultKw">—</span>
+          <span class="sv2-results-badge" id="sv2ResultBadge">ANALYZED</span>
+        </div>
+        <!-- Free metrics (4 visible) -->
+        <div class="sv2-free-grid" id="sv2FreeGrid"></div>
+        <!-- Locked premium (blurred) -->
+        <div class="sv2-locked-header">🔒 Premium Intelligence — Pro Members Only</div>
+        <div class="sv2-locked-grid" id="sv2LockedGrid"></div>
+        <button class="sv2-unlock-btn" id="sv2UnlockBtn">⚡ Unlock Full Titan Intelligence →</button>
+      </div>
+    </div>
+
+    <div class="intel-layout">
+      <!-- Terminal -->
+      <div class="intel-terminal glass reveal">
+        <div class="term-bar">
+          <div class="term-dots">
+            <span style="background:#ef4444"></span>
+            <span style="background:#f59e0b"></span>
+            <span style="background:#10b981"></span>
+          </div>
+          <span class="term-title">eBay Titan AI — Live Scanner</span>
+          <span class="term-running">● RUNNING</span>
+        </div>
+        <div class="term-body">
+          <div id="termLines" class="term-lines"></div>
+          <span class="term-cursor">_</span>
+        </div>
+      </div>
+      <!-- Stats + niche heat -->
+      <div class="intel-right">
+        <div class="glass intel-stats-block reveal">
+          <div class="intel-stat"><div class="intel-stat-val" id="intScanned">0</div><div class="intel-stat-lbl">Scanned Today</div></div>
+          <div class="intel-stat-sep"></div>
+          <div class="intel-stat"><div class="intel-stat-val" id="intOnline" style="color:#60a5fa">0</div><div class="intel-stat-lbl">Online Now</div></div>
+          <div class="intel-stat-sep"></div>
+          <div class="intel-stat"><div class="intel-stat-val" id="intWinners" style="color:#f59e0b">0</div><div class="intel-stat-lbl">Winners Found</div></div>
+        </div>
+        <div class="glass intel-heat reveal">
+          <div class="intel-heat-title">📊 Niche Heat Map</div>
+          <div id="nicheHeat"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Live activity feed -->
+    <div class="intel-feed-row">
+      <div class="glass intel-feed reveal">
+        <div class="feed-header">
+          <span class="ticker-dot"></span>
+          <span class="feed-title">Live Activity</span>
+          <span id="feedOnline" class="feed-online">— online</span>
+        </div>
+        <div id="actFeed" class="act-feed"></div>
+      </div>
+      <!-- Review wall teaser -->
+      <div class="glass intel-reviews reveal">
+        <div class="feed-header">
+          <span>⭐</span>
+          <span class="feed-title">Member Results</span>
+        </div>
+        <div id="reviewScroll" class="review-scroll"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PRICING ═══════════════════════ -->
+<section id="pricing" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-badge">💎 Pricing</div>
+      <h2 class="section-title">Choose Your <span class="neon-text">Plan</span></h2>
+      <p class="section-sub">No hidden fees. Secure PayPal checkout. Cancel anytime.</p>
+    </div>
+
+    <div class="plans-grid">
+
+      <!-- STARTER -->
+      <div class="plan-card glass reveal">
+        <div class="plan-header">
+          <div class="plan-icon plan-icon-blue">🚀</div>
+          <div>
+            <div class="plan-name">Starter</div>
+            <div class="plan-tagline">Begin your product research journey</div>
+          </div>
+        </div>
+        <div class="plan-price">
+          <span class="plan-amount plan-amount-blue">$19.99</span>
+          <span class="plan-period">/month</span>
+        </div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li><span class="pf-check pf-check-blue">✓</span>5 winning products weekly</li>
+          <li><span class="pf-check pf-check-blue">✓</span>Beginner-friendly AI tools</li>
+          <li><span class="pf-check pf-check-blue">✓</span>Trend alerts</li>
+          <li><span class="pf-check pf-check-blue">✓</span>Basic VERO-safe guidance</li>
+          <li><span class="pf-check pf-check-blue">✓</span>Telegram notifications</li>
+        </ul>
+        <a href="https://www.paypal.com/ncp/payment/P9NQWBLS3GKTC"
+           target="_blank" rel="noopener noreferrer"
+           class="plan-btn plan-btn-outline">
+          Get Starter →
+        </a>
+        <div class="plan-note">🔒 Secure PayPal · Instant access</div>
+      </div>
+
+      <!-- PRO — MOST POPULAR -->
+      <div class="plan-card plan-card-pro glass reveal">
+        <div class="plan-popular-badge">⭐ Most Popular</div>
+        <div class="plan-header">
+          <div class="plan-icon plan-icon-purple">🤖</div>
+          <div>
+            <div class="plan-name">Pro</div>
+            <div class="plan-tagline">Full AI power for serious sellers</div>
+          </div>
+        </div>
+        <div class="plan-price">
+          <span class="plan-amount plan-amount-purple">$49.99</span>
+          <span class="plan-period">/month</span>
+        </div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li><span class="pf-check pf-check-purple">✓</span>Advanced AI product research</li>
+          <li><span class="pf-check pf-check-purple">✓</span>AI product scanner (27 keywords)</li>
+          <li><span class="pf-check pf-check-purple">✓</span>Daily winning products</li>
+          <li><span class="pf-check pf-check-purple">✓</span>Full VERO risk analysis</li>
+          <li><span class="pf-check pf-check-purple">✓</span>Automation tools</li>
+          <li><span class="pf-check pf-check-purple">✓</span>Competitor analysis</li>
+          <li><span class="pf-check pf-check-purple">✓</span>Unlimited searches</li>
+        </ul>
+        <a href="https://www.paypal.com/ncp/payment/QMZ7HQ49RBDNG"
+           target="_blank" rel="noopener noreferrer"
+           class="plan-btn plan-btn-gradient">
+          Get Pro — Best Value →
+        </a>
+        <div class="plan-note">🔒 Secure PayPal · Instant access</div>
+        <div class="plan-glow-line"></div>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="plan-card glass reveal">
+        <div class="plan-header">
+          <div class="plan-icon plan-icon-gold">👑</div>
+          <div>
+            <div class="plan-name">Premium</div>
+            <div class="plan-tagline">Elite automation &amp; VIP access</div>
+          </div>
+        </div>
+        <div class="plan-price">
+          <span class="plan-amount plan-amount-gold">$99.99</span>
+          <span class="plan-period">/month</span>
+        </div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li><span class="pf-check pf-check-gold">✓</span>Full Titan AI access</li>
+          <li><span class="pf-check pf-check-gold">✓</span>Advanced automation systems</li>
+          <li><span class="pf-check pf-check-gold">✓</span>VIP private strategies</li>
+          <li><span class="pf-check pf-check-gold">✓</span>Early access features</li>
+          <li><span class="pf-check pf-check-gold">✓</span>Priority support</li>
+          <li><span class="pf-check pf-check-gold">✓</span>Premium community</li>
+          <li><span class="pf-check pf-check-gold">✓</span>Unlimited AI tools</li>
+        </ul>
+        <a href="https://www.paypal.com/ncp/payment/EBUVAABFBAYHN"
+           target="_blank" rel="noopener noreferrer"
+           class="plan-btn plan-btn-gold">
+          Get Premium →
+        </a>
+        <div class="plan-note">🔒 Secure PayPal · Instant access</div>
+      </div>
+
+    </div><!-- /plans-grid -->
+
+    <!-- Trust strip -->
+    <div class="plans-trust reveal">
+      <span>🔒 Secure PayPal Checkout</span>
+      <span class="trust-sep">·</span>
+      <span>⚡ Instant Access</span>
+      <span class="trust-sep">·</span>
+      <span>🔄 Cancel Anytime</span>
+      <span class="trust-sep">·</span>
+      <span>🌍 6 Languages</span>
+      <span class="trust-sep">·</span>
+      <span>🤖 24/7 AI Support</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ TESTIMONIALS ═══════════════════════ -->
+<section id="testimonials" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">⭐ <span data-i18n="test_badge">Testimonials</span></div>
+      <h2 class="section-title"><span data-i18n="test_h2a">Real Results from</span><br/><span class="neon-text" data-i18n="test_h2b">Real Members</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="test-card glass"><div class="test-stars">★★★★★</div><p>"The bot found me 3 winning products in the first hour. I listed them and made $180 profit in one week. The tutorials are incredibly clear."</p><div class="test-author"><div class="test-avatar">M</div><div><div class="test-name">Mohammed A.</div><div class="test-loc">🇸🇦 Saudi Arabia</div></div></div></div>
+      <div class="test-card glass"><div class="test-stars">★★★★★</div><p>"I was a complete beginner with zero coding experience. The step-by-step guides got my bot running in one afternoon. Absolutely worth it."</p><div class="test-author"><div class="test-avatar">J</div><div><div class="test-name">James K.</div><div class="test-loc">🇬🇧 United Kingdom</div></div></div></div>
+      <div class="test-card glass" dir="rtl"><div class="test-stars">★★★★★</div><p>"البوت يعمل بشكل رائع! المنتجات الرابحة تصل على تيليغرام مع كل التفاصيل. شرح واضح ومفيد جداً."</p><div class="test-author"><div class="test-avatar">أ</div><div><div class="test-name">أحمد ر.</div><div class="test-loc">🇪🇬 مصر</div></div></div></div>
+      <div class="test-card glass"><div class="test-stars">★★★★★</div><p>"The VERO filter alone saved my account from multiple strikes. Very professional setup. The AI mentor answers questions instantly."</p><div class="test-author"><div class="test-avatar">S</div><div><div class="test-name">Sarah M.</div><div class="test-loc">🇨🇦 Canada</div></div></div></div>
+      <div class="test-card glass" dir="rtl"><div class="test-stars">★★★★★</div><p>"استثمار ممتاز. الدعم ممتاز والبوت شغال 24/7 على Railway. أنصح به بشدة لكل من يريد دروبشيبنغ eBay."</p><div class="test-author"><div class="test-avatar">خ</div><div><div class="test-name">خالد ح.</div><div class="test-loc">🇦🇪 الإمارات</div></div></div></div>
+      <div class="test-card glass"><div class="test-stars">★★★★★</div><p>"Very detailed tutorials. I deployed to Railway in 30 minutes and now receive winner alerts while sleeping. This is the real deal."</p><div class="test-author"><div class="test-avatar">L</div><div><div class="test-name">Lucas B.</div><div class="test-loc">🇩🇪 Germany</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FAQ ═══════════════════════ -->
+<section id="faq" class="section">
+  <div class="container container-sm">
+    <div class="section-header">
+      <div class="section-badge">❓ <span data-i18n="faq_badge">FAQ</span></div>
+      <h2 class="section-title"><span data-i18n="faq_h2">Common </span><span class="neon-text" data-i18n="faq_h2b">Questions</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item glass">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq1_q">Do I need coding experience?</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a" data-i18n="faq1_a">No! Our tutorials are designed for complete beginners. We guide you through every step with explanations in 6 languages including Arabic and English.</div>
+      </div>
+      <div class="faq-item glass" dir="rtl">
+        <button class="faq-q" aria-expanded="false"><span>هل أحتاج خبرة في البرمجة؟</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a">لا! شرحنا مصمم للمبتدئين تمامًا. نرشدك خطوة بخطوة مع صور توضيحية بست لغات منها العربية.</div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq2_q">Is the eBay API free to use?</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a" data-i18n="faq2_a">Yes! The eBay Developer Program offers a free tier with ~5,000 API calls per day — more than enough for the bot to run 24/7 across all 27 keywords.</div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq3_q">What happens after I pay?</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a" data-i18n="faq3_a">You receive an email with dashboard login instructions. Inside the dashboard you get all tutorials, the bot source code, .env template, Railway deployment guide, and access to the AI mentor.</div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq4_q">Can I run this 24/7 without my PC on?</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a" data-i18n="faq4_a">Absolutely. We include a full Railway.app deployment guide. Railway's free tier runs the bot continuously in the cloud at no additional cost.</div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq5_q">Is my eBay account safe?</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a" data-i18n="faq5_a">Yes. The bot uses the official eBay Browse API (not web scraping), respects rate limits, and includes a VERO brand filter. It is designed to be completely account-safe.</div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq6_q">What if I get stuck or have errors?</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a" data-i18n="faq6_a">Your dashboard includes an AI mentor assistant trained specifically on this platform's content. It troubleshoots common errors and answers questions in English and Arabic instantly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+<section id="contact" class="section section-alt">
+  <div class="container container-sm">
+    <div class="section-header">
+      <div class="section-badge">📩 <span data-i18n="contact_badge">Contact</span></div>
+      <h2 class="section-title"><span data-i18n="contact_h2a">Get in </span><span class="neon-text" data-i18n="contact_h2b">Touch</span></h2>
+    </div>
+    <div class="contact-card glass">
+      <div class="contact-grid">
+        <div>
+          <label data-i18n="contact_name">Name</label>
+          <input type="text" id="cName" placeholder="Your name" autocomplete="name"/>
+        </div>
+        <div>
+          <label>Email</label>
+          <input type="email" id="cEmail" placeholder="your@email.com" autocomplete="email"/>
+        </div>
+      </div>
+      <div>
+        <label data-i18n="contact_subject">Subject</label>
+        <input type="text" id="cSubject" placeholder="How can we help?"/>
+      </div>
+      <div>
+        <label data-i18n="contact_message">Message</label>
+        <textarea id="cMsg" rows="5" placeholder="Write your message..."></textarea>
+      </div>
+      <button class="btn-glow btn-block" id="contactSend" data-i18n="contact_btn">Send Message →</button>
+      <div id="contactSuccess" class="contact-success hidden">
+        <span>✅</span> <span data-i18n="contact_sent">Message sent! We'll reply within 24 hours.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px">
+          <div class="logo-icon">⚡</div>
+          <span class="logo-text">EBAY <span class="neon-text">TITAN AI</span></span>
+        </div>
+        <p data-i18n="footer_desc">The premier educational platform for building AI-powered eBay product research automation.</p>
+        <p class="footer-ar">منصة تعليمية متخصصة في أتمتة بحث المنتجات على eBay</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_platform">Platform</h4>
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#how" data-i18n="nav_how">How It Works</a>
+        <a href="#tutorials" data-i18n="nav_tutorials">Tutorials</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_support">Support</h4>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" data-i18n="contact_badge">Contact</a>
+        <a href="login.html" data-i18n="nav_login">Login</a>
+        <a href="login.html#register" data-i18n="footer_register">Register</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_legal">Legal</h4>
+        <a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="footer_terms">Terms of Service</a>
+        <a href="refund.html" data-i18n="footer_refund">Refund Policy</a>
+        <a href="security.html" data-i18n="footer_security">Security Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 eBay Titan AI. <span data-i18n="footer_rights">All rights reserved.</span></p>
+      <p data-i18n="footer_built">Built for eBay dropshippers worldwide 🌍</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════ BACK TO TOP ═══════════════════════ -->
+<button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- ═══ SCANNER UPGRADE MODAL ═══ -->
+<div class="sv2-modal-overlay" id="sv2Modal" style="display:none">
+  <div class="sv2-modal">
+    <button class="sv2-modal-close" id="sv2ModalClose" aria-label="Close">✕</button>
+    <div class="sv2-modal-icon">🔓</div>
+    <h3 class="sv2-modal-title">Unlock Full Titan Intelligence</h3>
+    <p class="sv2-modal-sub">Get instant access to everything the AI found — plus 24/7 automated scanning.</p>
+    <div class="sv2-modal-features">
+      <div class="sv2-mf">✔ Unlimited scans</div>
+      <div class="sv2-mf">✔ Full profit analysis</div>
+      <div class="sv2-mf">✔ Competition intelligence</div>
+      <div class="sv2-mf">✔ Trend forecasting</div>
+      <div class="sv2-mf">✔ Winner alerts</div>
+      <div class="sv2-mf">✔ Telegram notifications</div>
+      <div class="sv2-mf">✔ VERO scanner</div>
+      <div class="sv2-mf">✔ Premium dashboard</div>
+    </div>
+    <a href="https://www.paypal.com/ncp/payment/QMZ7HQ49RBDNG" target="_blank" rel="noopener noreferrer" class="sv2-modal-cta">⚡ Upgrade to Pro — $49.99/mo</a>
+    <a href="#pricing" class="sv2-modal-secondary" id="sv2ModalPlans">View All Plans</a>
+  </div>
+</div>
+
+<!-- ═══ DAILY LIMIT MODAL ═══ -->
+<div class="sv2-modal-overlay" id="sv2LimitModal" style="display:none">
+  <div class="sv2-modal">
+    <button class="sv2-modal-close" id="sv2LimitClose" aria-label="Close">✕</button>
+    <div class="sv2-modal-icon">🔒</div>
+    <h3 class="sv2-modal-title">Titan AI Free Limit Reached</h3>
+    <p class="sv2-modal-sub">You have used all <b>3 free AI scans</b> today. Upgrade your account to continue.</p>
+    <div class="sv2-modal-features">
+      <div class="sv2-mf">✔ Unlimited Daily Scans</div>
+      <div class="sv2-mf">✔ Full Profit Analysis</div>
+      <div class="sv2-mf">✔ Competition Intelligence</div>
+      <div class="sv2-mf">✔ Supplier Analysis</div>
+      <div class="sv2-mf">✔ AI Confidence Scores</div>
+      <div class="sv2-mf">✔ Trend Forecasting</div>
+      <div class="sv2-mf">✔ Premium Dashboard</div>
+      <div class="sv2-mf">✔ Winner Alerts</div>
+      <div class="sv2-mf">✔ Telegram Notifications</div>
+    </div>
+    <a href="https://www.paypal.com/ncp/payment/QMZ7HQ49RBDNG" target="_blank" rel="noopener noreferrer" class="sv2-modal-cta">⚡ Upgrade To Pro</a>
+    <a href="#pricing" class="sv2-modal-secondary" id="sv2LimitPlans">View Pricing</a>
+  </div>
+</div>
+
+<!-- ═══ AUTH GATE MODAL (Phase 13) ═══ -->
+<div class="sv2-modal-overlay" id="sv2AuthModal" style="display:none">
+  <div class="sv2-modal">
+    <button class="sv2-modal-close" id="sv2AuthClose" aria-label="Close">✕</button>
+    <div class="sv2-modal-icon">🔓</div>
+    <h3 class="sv2-modal-title">Create a Free Account to Unlock 3 Free AI Scans</h3>
+    <p class="sv2-modal-sub">The Titan AI scanner is for members. Create a free account — it takes under a minute — and get <b>3 AI product scans every day</b>.</p>
+    <div class="sv2-modal-features sv2-modal-features-compact">
+      <div class="sv2-mf">✔ 3 free AI scans daily</div>
+      <div class="sv2-mf">✔ Demand + VERO intelligence</div>
+      <div class="sv2-mf">✔ Saved to your account</div>
+      <div class="sv2-mf">✔ Upgrade anytime for unlimited</div>
+    </div>
+    <a href="login.html?redirect=index.html%23intelligence&tab=register" class="sv2-modal-cta">⚡ Create Free Account →</a>
+    <a href="login.html?redirect=index.html%23intelligence" class="sv2-modal-secondary" id="sv2AuthLogin">I already have an account · Log in</a>
+  </div>
+</div>
+
+<script src="theme.js" defer></script>
+<script src="avatar.js" defer></script>
+<script src="site.js" defer></script>
+<script src="scanner-v2.js" defer></script>
+<script src="i18n.js"></script>
+<script src="device.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

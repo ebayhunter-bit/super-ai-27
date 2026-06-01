@@ -1,0 +1,11 @@
+{
+  "name": "ebay-titan-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "dev":   "npx serve . -p 3000 --no-clipboard",
+    "start": "npx serve dist -p 3000 --no-clipboard"
+  },
+  "engines": { "node": ">=18.0.0" }
+}

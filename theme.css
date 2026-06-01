@@ -1,0 +1,83 @@
+/**
+ * eBay Titan AI — theme.css
+ * Optional premium themes via [data-theme] on <html>.
+ * Default (no attribute) = Titan Dark (unchanged original design).
+ * Themes only retint background/accent tokens — they never alter
+ * layout, spacing, scanner, auth, or mobile behavior.
+ */
+
+/* ── Command Center: subtle grid + intelligence feel ── */
+html[data-theme="command-center"] {
+  --bg: #060a12;
+  --surface: #0a1018;
+  --neon: #38bdf8;
+  --neon2: #22d3ee;
+}
+html[data-theme="command-center"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(56,189,248,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* ── Aurora: premium blue/purple glow ── */
+html[data-theme="aurora"] {
+  --bg: #0a0618;
+  --surface: #120a24;
+  --neon: #a78bfa;
+  --neon2: #818cf8;
+  --purple: #8b5cf6;
+}
+html[data-theme="aurora"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 40% at 15% 0%, rgba(139,92,246,.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 10%, rgba(56,189,248,.12), transparent 70%);
+}
+
+/* ── Titanium: corporate dark-gray + silver ── */
+html[data-theme="titanium"] {
+  --bg: #111316;
+  --surface: #181b1f;
+  --neon: #cbd5e1;
+  --neon2: #94a3b8;
+  --purple: #64748b;
+  --border: rgba(148,163,184,.18);
+}
+
+/* ── Theme switcher button (header) — minimal, professional ── */
+.theme-switcher { position: relative; display: inline-flex; }
+.theme-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(124,58,237,.08); border: 1px solid var(--border, rgba(120,80,255,.18));
+  color: var(--text-2, #c4c0e8); border-radius: 10px;
+  padding: 7px 12px; font-size: 12.5px; cursor: pointer;
+  font-family: inherit; transition: background .2s, border-color .2s;
+}
+.theme-btn:hover { background: rgba(124,58,237,.16); }
+.theme-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 1200;
+  background: rgba(10,10,20,.98); border: 1px solid var(--border, rgba(120,80,255,.2));
+  border-radius: 12px; padding: 6px; min-width: 170px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.5); backdrop-filter: blur(16px);
+  display: none;
+}
+.theme-menu.open { display: block; }
+.theme-opt {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  background: none; border: none; color: var(--text-2, #c4c0e8);
+  padding: 9px 11px; border-radius: 8px; font-size: 13px; cursor: pointer;
+  font-family: inherit; text-align: left; transition: background .15s;
+}
+.theme-opt:hover { background: rgba(124,58,237,.12); }
+.theme-opt.active { color: var(--text, #f1f0ff); background: rgba(124,58,237,.16); }
+.theme-swatch { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; border: 1px solid rgba(255,255,255,.12); }
+.tsw-dark   { background: linear-gradient(135deg,#040408,#3b82f6); }
+.tsw-command{ background: linear-gradient(135deg,#060a12,#38bdf8); }
+.tsw-aurora { background: linear-gradient(135deg,#0a0618,#a78bfa); }
+.tsw-titanium{ background: linear-gradient(135deg,#111316,#cbd5e1); }
+
+@media (max-width: 768px) { .theme-btn .theme-btn-label { display: none; } }

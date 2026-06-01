@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /verify-email.html
+Disallow: /forgot-password.html
+Disallow: /blocked.html
+Disallow: /emails/
+Disallow: /BACKEND_SETUP.md
+
+Sitemap: https://YOUR_DOMAIN/sitemap.xml

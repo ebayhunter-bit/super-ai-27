@@ -1,0 +1,14 @@
+/api/ai-chat     /.netlify/functions/ai-chat    200
+/login           /login.html                    200
+/dashboard       /dashboard.html                200
+/admin           /admin.html                    200
+/features        /features.html                 200
+/faq             /faq.html                      200
+/contact         /contact.html                  200
+/terms           /terms.html                    200
+/privacy         /privacy.html                  200
+/security        /security.html                 200
+/refund          /refund.html                   200
+/blocked         /blocked.html                  200
+/forgot-password /forgot-password.html          200
+/*               /index.html                    200

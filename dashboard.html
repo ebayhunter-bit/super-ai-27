@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta http-equiv="X-Content-Type-Options" content="nosniff"/>
+<meta http-equiv="X-Frame-Options" content="DENY"/>
+<meta http-equiv="Cache-Control" content="no-store,no-cache"/>
+<title>Dashboard — eBay Titan AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+/* ── Layout ── */
+.dash-layout{display:flex;min-height:100vh;position:relative;z-index:1;}
+.dash-sidebar{
+  width:240px;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;z-index:200;
+  background:rgba(4,4,10,.97);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;transition:transform .3s;
+}
+.dash-sidebar.collapsed{transform:translateX(-100%);}
+.dash-sidebar-head{padding:20px 18px 16px;border-bottom:1px solid var(--border);}
+.dash-nav{flex:1;overflow-y:auto;padding:8px 0;}
+.dash-nav-btn{
+  display:flex;align-items:center;gap:11px;width:100%;background:none;
+  border:none;border-left:3px solid transparent;
+  color:var(--muted);padding:12px 18px;font-family:var(--font-b);font-size:13.5px;
+  font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s;
+}
+.dash-nav-btn:hover{color:var(--text-2);background:rgba(124,58,237,.07);}
+.dash-nav-btn.active{color:var(--neon);font-weight:600;background:rgba(124,58,237,.13);border-left-color:var(--purple);}
+.dash-nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0;}
+.dash-divider{height:1px;background:var(--border);margin:6px 18px;}
+.dash-sidebar-foot{padding:14px 18px;}
+.dash-main{flex:1;margin-left:240px;min-height:100vh;padding:36px 32px;overflow-y:auto;}
+.dash-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:32px;flex-wrap:wrap;gap:16px;
+}
+.dash-hamburger{
+  display:none;background:none;border:1px solid var(--border);
+  border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--text-2);font-size:18px;
+}
+.dash-panel{display:none;}
+.dash-panel.active{display:block;animation:fadeIn .3s ease;}
+
+/* Stats row */
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:16px;margin-bottom:28px;}
+.dash-stat{padding:20px 22px;border-radius:14px;cursor:default;transition:transform .3s;}
+.dash-stat:hover{transform:translateY(-3px);}
+.dash-stat-icon{font-size:24px;margin-bottom:10px;}
+.dash-stat-val{font-family:var(--font-d);font-size:22px;font-weight:800;line-height:1;}
+.dash-stat-lbl{font-size:12px;font-weight:600;margin:5px 0 2px;}
+.dash-stat-sub{font-size:11px;color:var(--muted);}
+
+/* Quick start */
+.qs-list{display:flex;flex-direction:column;gap:9px;margin-top:6px;}
+.qs-item{
+  display:flex;align-items:center;gap:14px;
+  padding:11px 16px;border-radius:10px;
+  background:rgba(124,58,237,.06);font-size:13.5px;color:var(--text-2);
+}
+.qs-num{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:var(--neon);font-family:var(--font-d);
+}
+.qs-done .qs-num{background:rgba(16,185,129,.2);border-color:rgba(16,185,129,.35);color:#6ee7b7;}
+.qs-done .qs-num::after{content:'✓';}
+
+/* Downloads */
+.dl-list{display:flex;flex-direction:column;gap:13px;}
+.dl-item{
+  display:flex;align-items:center;gap:18px;
+  padding:18px 20px;border-radius:14px;
+  transition:border-color .3s,transform .3s;cursor:default;
+}
+.dl-item:hover{transform:translateX(4px);}
+.dl-icon{
+  width:48px;height:48px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.dl-info{flex:1;}
+.dl-name{font-family:var(--font-m);font-size:13.5px;font-weight:600;margin-bottom:3px;}
+.dl-desc{font-size:12px;color:var(--muted);}
+.dl-size{font-size:11px;color:var(--muted);margin-bottom:7px;}
+
+/* Tutorial cards */
+.dash-tut-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.dash-tut-card{
+  padding:20px;border-radius:14px;cursor:pointer;
+  transition:transform .3s,border-color .3s;
+}
+.dash-tut-card:hover{transform:translateY(-5px);border-color:rgba(124,58,237,.4);}
+.dash-tut-icon{font-size:26px;margin-bottom:10px;}
+.dash-tut-badge{
+  display:inline-block;font-size:9px;font-weight:800;font-family:var(--font-d);
+  background:rgba(124,58,237,.14);border:1px solid rgba(124,58,237,.22);
+  padding:2px 8px;border-radius:5px;color:var(--purple-l);margin-bottom:7px;
+}
+.dash-tut-title{font-family:var(--font-d);font-weight:700;font-size:14.5px;margin-bottom:5px;}
+.dash-tut-meta{font-size:11.5px;color:var(--muted);margin-bottom:12px;}
+.dash-tut-btn{
+  width:100%;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.22);
+  color:var(--neon);padding:8px;border-radius:8px;
+  font-family:var(--font-b);font-size:12.5px;font-weight:600;cursor:pointer;transition:background .2s;
+}
+.dash-tut-btn:hover{background:rgba(124,58,237,.22);}
+
+/* AI Chat */
+.ai-chat-container{display:flex;flex-direction:column;height:calc(100vh - 220px);max-height:640px;}
+.ai-chat-msgs{
+  flex:1;overflow-y:auto;padding:20px;
+  display:flex;flex-direction:column;gap:12px;
+  border-radius:14px 14px 0 0;
+}
+.ai-chat-msg{display:flex;max-width:82%;}
+.ai-chat-msg.user{align-self:flex-end;}
+.ai-chat-msg.ai{align-self:flex-start;}
+.chat-bubble{
+  padding:11px 16px;font-size:13.5px;line-height:1.7;
+  white-space:pre-wrap;word-break:break-word;
+}
+.ai-chat-msg.user .chat-bubble{
+  background:linear-gradient(135deg,#7c3aed,#3b82f6);color:#fff;
+  border-radius:14px 14px 3px 14px;
+}
+.ai-chat-msg.ai .chat-bubble{
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  color:var(--text-2);border-radius:14px 14px 14px 3px;
+}
+.chat-typing{display:flex;gap:5px;padding:12px 16px;align-items:center;}
+.chat-typing span{
+  width:7px;height:7px;border-radius:50%;background:var(--neon);
+  animation:pulseDot 1.2s infinite;
+}
+.chat-typing span:nth-child(2){animation-delay:.25s;}
+.chat-typing span:nth-child(3){animation-delay:.5s;}
+.ai-chat-footer{
+  border-top:1px solid var(--border);background:rgba(6,6,18,.9);
+  border-radius:0 0 14px 14px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.ai-input-row{display:flex;gap:10px;}
+.ai-input-row input{
+  flex:1;background:rgba(12,12,28,.9);border:1px solid var(--border);
+  border-radius:10px;color:var(--text);font-family:var(--font-b);font-size:13.5px;
+  padding:11px 15px;outline:none;transition:border-color .3s;
+}
+.ai-input-row input:focus{border-color:var(--purple-l);}
+.ai-input-row input::placeholder{color:var(--muted);}
+.ai-suggestions{display:flex;gap:6px;flex-wrap:wrap;}
+.ai-sugg-btn{
+  background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);
+  color:var(--neon);padding:5px 12px;border-radius:100px;
+  font-family:var(--font-b);font-size:11.5px;cursor:pointer;transition:background .2s;
+}
+.ai-sugg-btn:hover{background:rgba(124,58,237,.22);}
+
+/* Profile */
+.profile-form{display:flex;flex-direction:column;gap:18px;max-width:480px;}
+.profile-form label{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:7px;}
+.profile-form input{
+  width:100%;background:rgba(10,10,24,.8);border:1px solid var(--border);
+  border-radius:10px;color:var(--text);font-family:var(--font-b);font-size:14px;
+  padding:12px 16px;outline:none;transition:border-color .3s;
+}
+.profile-form input:focus{border-color:var(--purple-l);}
+.profile-avatar{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,#7c3aed,#3b82f6);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-d);font-weight:800;font-size:28px;
+  box-shadow:0 0 28px rgba(124,58,237,.4);
+}
+
+/* Session banner */
+.session-banner{
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:rgba(245,158,11,.12);border-bottom:1px solid rgba(245,158,11,.3);
+  padding:10px 24px;font-size:13px;color:#fbbf24;
+  display:none;align-items:center;justify-content:center;gap:14px;
+}
+.session-banner.show{display:flex;}
+
+/* Tut detail overlay */
+.tut-overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(2,2,8,.88);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.tut-overlay.open{display:flex;animation:fadeIn .25s ease;}
+.tut-overlay-inner{
+  width:100%;max-width:740px;max-height:90vh;overflow-y:auto;
+  border-radius:20px;background:rgba(10,10,20,.98);
+  border:1px solid rgba(124,58,237,.3);
+  box-shadow:0 30px 80px rgba(0,0,0,.8);
+}
+.tut-overlay-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 26px;border-bottom:1px solid var(--border);position:sticky;top:0;
+  background:rgba(10,10,20,.98);z-index:1;
+}
+.tut-overlay-close{
+  background:rgba(255,255,255,.07);border:none;color:var(--muted);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;
+  transition:all .2s;
+}
+.tut-overlay-close:hover{background:rgba(239,68,68,.2);color:#fca5a5;}
+.tut-overlay-body{padding:24px 26px;}
+
+/* ── Progress System ── */
+.course-progress-bar{height:6px;border-radius:6px;background:rgba(124,58,237,.15);overflow:hidden;margin:8px 0 4px;}
+.course-progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#7c3aed,#3b82f6);transition:width 1s cubic-bezier(.22,1,.36,1);}
+.lesson-row{
+  display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;
+  border:1px solid var(--border);background:rgba(10,10,22,.6);
+  cursor:pointer;transition:all .25s;margin-bottom:8px;
+}
+.lesson-row:hover{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.07);transform:translateX(4px);}
+.lesson-row.completed{border-color:rgba(16,185,129,.25);background:rgba(16,185,129,.04);}
+.lesson-row.locked{opacity:.45;cursor:not-allowed;}
+.lesson-row.locked:hover{transform:none;border-color:var(--border);background:rgba(10,10,22,.6);}
+.lesson-num{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-d);font-weight:800;font-size:13px;color:var(--neon);
+}
+.lesson-row.completed .lesson-num{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3);color:#6ee7b7;}
+.lesson-row.locked .lesson-num{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:var(--muted);}
+.lesson-info{flex:1;}
+.lesson-title{font-weight:600;font-size:14px;color:var(--text-2);margin-bottom:3px;}
+.lesson-meta{font-size:12px;color:var(--muted);}
+.lesson-status{font-size:18px;flex-shrink:0;}
+.lesson-time{font-size:11px;color:var(--muted);text-align:right;flex-shrink:0;}
+
+/* ── Achievement badges ── */
+.achievement{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+  border-radius:12px;border:1px solid;
+  transition:transform .25s;
+}
+.achievement:hover{transform:translateY(-2px);}
+.achievement.locked{opacity:.35;filter:grayscale(1);}
+.achievement-icon{font-size:28px;flex-shrink:0;}
+.achievement-title{font-weight:700;font-size:13px;margin-bottom:2px;}
+.achievement-desc{font-size:11.5px;color:var(--muted);}
+
+/* ── Activity feed ── */
+.activity-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:11px 0;border-bottom:1px solid rgba(124,58,237,.06);
+  font-size:13px;color:var(--muted);
+}
+.activity-icon{
+  width:30px;height:30px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+  background:rgba(124,58,237,.12);
+}
+.activity-text strong{color:var(--text-2);}
+.activity-time{font-size:11px;margin-top:2px;}
+
+/* ── Welcome banner ── */
+.welcome-banner{
+  padding:24px 28px;border-radius:16px;margin-bottom:24px;
+  background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(59,130,246,.08));
+  border:1px solid rgba(124,58,237,.22);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  flex-wrap:wrap;
+}
+.welcome-text h2{font-family:var(--font-d);font-weight:800;font-size:20px;margin-bottom:5px;}
+.welcome-text p{font-size:13.5px;color:var(--muted);line-height:1.6;}
+.welcome-avatar{
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,#7c3aed,#3b82f6);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-d);font-weight:800;font-size:22px;
+  box-shadow:0 0 24px rgba(124,58,237,.4);
+}
+
+/* ── Better stat cards ── */
+.dash-stat{transition:transform .3s,box-shadow .3s;}
+.dash-stat:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(124,58,237,.15);}
+.dash-stat-trend{font-size:11px;margin-top:4px;display:flex;align-items:center;gap:4px;}
+.trend-up{color:#6ee7b7;} .trend-neutral{color:var(--muted);}
+
+/* ── Loading skeleton ── */
+@keyframes shimmer{0%{background-position:-400px 0;}100%{background-position:400px 0;}}
+.skeleton{
+  background:linear-gradient(90deg,rgba(124,58,237,.06) 25%,rgba(124,58,237,.12) 50%,rgba(124,58,237,.06) 75%);
+  background-size:800px 100%;
+  animation:shimmer 1.5s infinite;
+  border-radius:8px;
+}
+
+/* ── Toast notifications ── */
+.toast-container{position:fixed;bottom:80px;right:24px;z-index:8000;display:flex;flex-direction:column;gap:10px;pointer-events:none;}
+.toast{
+  background:rgba(12,12,24,.95);border:1px solid rgba(124,58,237,.25);
+  border-radius:12px;padding:13px 18px;
+  display:flex;align-items:center;gap:10px;
+  font-size:13.5px;color:var(--text-2);
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+  pointer-events:auto;
+  animation:slideInRight .3s cubic-bezier(.22,1,.36,1);
+  max-width:320px;
+}
+.toast.success{border-color:rgba(16,185,129,.3);background:rgba(6,20,14,.95);}
+.toast.error{border-color:rgba(239,68,68,.3);background:rgba(20,6,8,.95);}
+@keyframes slideInRight{from{transform:translateX(100%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+/* Responsive */
+@media(max-width:900px){
+  .dash-sidebar{transform:translateX(-100%);}
+  .dash-sidebar.open{transform:translateX(0);}
+  .dash-main{margin-left:0;padding:24px 18px;}
+  .dash-hamburger{display:block;}
+}
+</style>
+</head>
+<body class="dashboard-page" style="background:var(--bg)">
+
+<!-- Orbs -->
+<div class="orb-container" aria-hidden="true">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<!-- Session expiry banner -->
+<div class="session-banner" id="sessionBanner" role="alert">
+  ⏱ Your session will expire in 60 seconds due to inactivity.
+  <button id="extendSession" class="btn-glow" style="padding:6px 16px;border-radius:8px;font-size:12px">Stay logged in</button>
+</div>
+
+<!-- Auth Loading Overlay — shown while Firebase verifies session -->
+<div id="dashAuthLoading" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(4,4,8,.95);backdrop-filter:blur(8px);align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+  <div style="width:44px;height:44px;border-radius:50%;border:3px solid rgba(124,58,237,.2);border-top-color:#7c3aed;animation:spin .7s linear infinite;"></div>
+  <div style="font-size:14px;color:var(--muted);font-family:var(--font-b)">Verifying your session...</div>
+</div>
+
+<!-- Main dashboard content — hidden until auth confirmed -->
+<div id="dashMainContent" style="display:none">
+<div class="dash-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="dash-sidebar" id="dashSidebar" role="navigation" aria-label="Dashboard navigation">
+    <div class="dash-sidebar-head">
+      <a href="index.html" class="nav-logo" style="text-decoration:none">
+        <div class="logo-icon" style="width:32px;height:32px;font-size:16px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#3b82f6);display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(124,58,237,.4)">⚡</div>
+        <span class="logo-text" style="font-size:15px">TITAN <span class="neon-text">AI</span></span>
+      </a>
+    </div>
+
+    <nav class="dash-nav">
+      <button class="dash-nav-btn active" data-panel="overview"><span class="dash-nav-icon">🏠</span>Overview</button>
+      <button class="dash-nav-btn" data-panel="tutorials"><span class="dash-nav-icon">📚</span>Tutorials</button>
+      <button class="dash-nav-btn" data-panel="downloads"><span class="dash-nav-icon">⬇️</span>Downloads</button>
+      <button class="dash-nav-btn" data-panel="ai"><span class="dash-nav-icon">🤖</span>AI Mentor</button>
+      <div class="dash-divider"></div>
+      <button class="dash-nav-btn" data-panel="ebay"><span class="dash-nav-icon">🔑</span>eBay API Guide</button>
+      <button class="dash-nav-btn" data-panel="telegram"><span class="dash-nav-icon">📱</span>Telegram Setup</button>
+      <button class="dash-nav-btn" data-panel="botinstall"><span class="dash-nav-icon">🤖</span>Bot Installation</button>
+      <div class="dash-divider"></div>
+      <button class="dash-nav-btn" data-panel="support"><span class="dash-nav-icon">💬</span>Support</button>
+      <button class="dash-nav-btn" data-panel="profile"><span class="dash-nav-icon">👤</span>My Profile</button>
+    </nav>
+
+    <div class="dash-sidebar-foot">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Signed in as:<br/><span class="dash-user-email neon-text" style="font-size:12px"></span></div>
+      <button id="dashLogout" class="btn-ghost" style="width:100%;font-size:13px;padding:9px;border-color:rgba(239,68,68,.25);color:#fca5a5">
+        ← Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="dash-main" id="dashMain">
+
+    <!-- Topbar -->
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="dash-hamburger" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+        <div>
+          <h1 class="dash-title" id="panelTitle">Dashboard</h1>
+          <p class="dash-subtitle" id="panelSubtitle">Welcome back — your eBay Titan AI platform</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <a href="index.html#pricing" class="btn-glow" style="padding:9px 20px;font-size:13px">🔑 Upgrade</a>
+      </div>
+    </div>
+
+    <!-- ══════════════ OVERVIEW ══════════════ -->
+    <div class="dash-panel active" data-panel="overview">
+
+      <!-- Welcome banner (populated by JS after auth) -->
+      <div class="welcome-banner" id="welcomeBanner">
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="welcome-avatar" id="overviewAvatar">U</div>
+          <div class="welcome-text">
+            <h2 id="welcomeHeading">Welcome back! 👋</h2>
+            <p id="welcomeSubtext">Your eBay Titan AI platform is ready. Pick up where you left off.</p>
+          </div>
+        </div>
+        <button class="btn-glow" style="padding:10px 22px;font-size:13px;flex-shrink:0" onclick="setDashPanel('tutorials')">Continue Learning →</button>
+      </div>
+
+      <!-- Course progress summary -->
+      <div class="glass" style="padding:22px 24px;border-radius:16px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <h3 style="font-family:var(--font-d);font-weight:700;font-size:15px">📈 Your Progress</h3>
+          <span id="progressPct" style="font-family:var(--font-d);font-weight:800;font-size:15px;color:var(--neon)">0%</span>
+        </div>
+        <div class="course-progress-bar">
+          <div class="course-progress-fill" id="mainProgressFill" style="width:0%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">
+          <span id="lessonsCompleted">0 of 10 lessons completed</span>
+          <span id="estimatedTime">~2 hrs remaining</span>
+        </div>
+      </div>
+
+      <!-- Stats grid -->
+      <div class="dash-stats">
+        <div class="dash-stat glass">
+          <div class="dash-stat-icon">📚</div>
+          <div class="dash-stat-val" id="statTutorials" style="color:#a78bfa">0 / 10</div>
+          <div class="dash-stat-lbl">Lessons Done</div>
+          <div class="dash-stat-trend trend-up" id="statTutorialsTrend">All unlocked</div>
+        </div>
+        <div class="dash-stat glass">
+          <div class="dash-stat-icon">💬</div>
+          <div class="dash-stat-val" id="statAI" style="color:#6ee7b7">Online</div>
+          <div class="dash-stat-lbl">AI Mentor</div>
+          <div class="dash-stat-trend trend-neutral">Available 24/7</div>
+        </div>
+        <div class="dash-stat glass">
+          <div class="dash-stat-icon">⬇️</div>
+          <div class="dash-stat-val" style="color:#60a5fa">5 Files</div>
+          <div class="dash-stat-lbl">Downloads</div>
+          <div class="dash-stat-trend trend-neutral">Ready to use</div>
+        </div>
+        <div class="dash-stat glass">
+          <div class="dash-stat-icon">💎</div>
+          <div class="dash-stat-val" style="color:#f59e0b">Lifetime</div>
+          <div class="dash-stat-lbl">Access</div>
+          <div class="dash-stat-trend trend-up">All updates included</div>
+        </div>
+      </div>
+
+      <!-- Two-column: continue + activity -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
+
+        <!-- Continue learning -->
+        <div class="glass" style="padding:22px;border-radius:16px">
+          <h3 style="font-family:var(--font-d);font-weight:700;font-size:15px;margin-bottom:16px">▶ Continue Learning</h3>
+          <div id="continueLesson">
+            <div class="lesson-row" onclick="setDashPanel('tutorials')">
+              <div class="lesson-num" id="nextLessonNum">1</div>
+              <div class="lesson-info">
+                <div class="lesson-title" id="nextLessonTitle">Getting eBay API Keys</div>
+                <div class="lesson-meta" id="nextLessonMeta">⏱ 15 min · Beginner · Step 1</div>
+              </div>
+              <div class="lesson-status">→</div>
+            </div>
+          </div>
+          <button class="btn-glow btn-block" style="margin-top:12px;padding:11px;font-size:13px" onclick="setDashPanel('tutorials')">View All Lessons →</button>
+        </div>
+
+        <!-- Recent activity -->
+        <div class="glass" style="padding:22px;border-radius:16px">
+          <h3 style="font-family:var(--font-d);font-weight:700;font-size:15px;margin-bottom:16px">⚡ Recent Activity</h3>
+          <div id="activityFeed">
+            <div class="activity-item">
+              <div class="activity-icon">🎯</div>
+              <div>
+                <div class="activity-text">Account activated — <strong>lifetime access</strong></div>
+                <div class="activity-time" style="font-size:11px;color:var(--muted)">Today</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon">🤖</div>
+              <div>
+                <div class="activity-text">AI Mentor is <strong>ready to help</strong></div>
+                <div class="activity-time" style="font-size:11px;color:var(--muted)">Available now</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI mentor callout -->
+      <div class="glass" style="padding:20px 24px;border-radius:14px;background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(59,130,246,.05));border-color:rgba(124,58,237,.25)">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <div style="font-size:32px">🤖</div>
+          <div style="flex:1">
+            <div style="font-family:var(--font-d);font-weight:700;font-size:15px;margin-bottom:3px">AI Mentor — Ask anything, instantly</div>
+            <div style="font-size:13px;color:var(--muted)">Get expert help with eBay API, Telegram setup, Python errors, and bot deployment. Works in English & Arabic.</div>
+          </div>
+          <button class="btn-glow" style="padding:10px 22px;font-size:13px;flex-shrink:0" onclick="setDashPanel('ai')">Open AI Mentor →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ TUTORIALS ══════════════ -->
+    <div class="dash-panel" data-panel="tutorials">
+
+      <!-- Progress header -->
+      <div class="glass" style="padding:18px 22px;border-radius:14px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span style="font-family:var(--font-d);font-weight:700;font-size:14px">Course Progress</span>
+            <span id="tutProgressPct" style="font-family:var(--font-d);font-weight:800;color:var(--neon)">0%</span>
+          </div>
+          <div class="course-progress-bar" style="margin:0">
+            <div class="course-progress-fill" id="tutProgressFill" style="width:0%"></div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px" id="tutProgressText">0 of 10 lessons completed</div>
+        </div>
+        <button class="btn-ghost" style="font-size:12px;padding:8px 16px;flex-shrink:0" onclick="resetProgress()" title="Reset all progress">↺ Reset</button>
+      </div>
+
+      <div class="dash-tut-grid">
+        <div class="dash-tut-card glass" onclick="openTutOverlay(0)">
+          <div class="dash-tut-icon">🔑</div>
+          <div class="dash-tut-badge">STEP 1</div>
+          <div class="dash-tut-title">Getting eBay API Keys</div>
+          <div class="dash-tut-meta">⏱ 15 min · Beginner</div>
+          <button class="dash-tut-btn">Start Tutorial →</button>
+        </div>
+        <div class="dash-tut-card glass" onclick="openTutOverlay(1)">
+          <div class="dash-tut-icon">💻</div>
+          <div class="dash-tut-badge">STEP 2</div>
+          <div class="dash-tut-title">Installing VSCode</div>
+          <div class="dash-tut-meta">⏱ 10 min · Beginner</div>
+          <button class="dash-tut-btn">Start Tutorial →</button>
+        </div>
+        <div class="dash-tut-card glass" onclick="openTutOverlay(2)">
+          <div class="dash-tut-icon">🐍</div>
+          <div class="dash-tut-badge">STEP 3</div>
+          <div class="dash-tut-title">Installing Python</div>
+          <div class="dash-tut-meta">⏱ 10 min · Beginner</div>
+          <button class="dash-tut-btn">Start Tutorial →</button>
+        </div>
+        <div class="dash-tut-card glass" onclick="openTutOverlay(3)">
+          <div class="dash-tut-icon">📦</div>
+          <div class="dash-tut-badge">STEP 4</div>
+          <div class="dash-tut-title">Python Packages</div>
+          <div class="dash-tut-meta">⏱ 8 min · Beginner</div>
+          <button class="dash-tut-btn">Start Tutorial →</button>
+        </div>
+        <div class="dash-tut-card glass" onclick="openTutOverlay(4)">
+          <div class="dash-tut-icon">📱</div>
+          <div class="dash-tut-badge">STEP 5</div>
+          <div class="dash-tut-title">Telegram BotFather</div>
+          <div class="dash-tut-meta">⏱ 12 min · Beginner</div>
+          <button class="dash-tut-btn">Start Tutorial →</button>
+        </div>
+        <div class="dash-tut-card glass" onclick="openTutOverlay(5)">
+          <div class="dash-tut-icon">📄</div>
+          <div class="dash-tut-badge">STEP 6</div>
+          <div class="dash-tut-title">Creating .env File</div>
+          <div class="dash-tut-meta">⏱ 8 min · Beginner</div>
+          <button class="dash-tut-btn">Start Tutorial →</button>
+        </div>
+        <div class="dash-tut-card glass" onclick="openTutOverlay(6)">
+          <div class="dash-tut-icon">🚀</div>
+          <div class="dash-tut-badge">STEP 7</div>
+          <div class="dash-tut-title">Running the Bot</div>
+          <div class="dash-tut-meta">⏱ 20 min · Intermediate</div>
+          <button class="dash-tut-btn">Start Tutorial →</button>
+        </div>
+        <div class="dash-tut-card glass" onclick="openTutOverlay(7)">
+          <div class="dash-tut-icon">🔧</div>
+          <div class="dash-tut-badge">REFERENCE</div>
+          <div class="dash-tut-title">Common Errors &amp; Fixes</div>
+          <div class="dash-tut-meta">⏱ Reference · All Levels</div>
+          <button class="dash-tut-btn">View Fixes →</button>
+        </div>
+        <div class="dash-tut-card glass" onclick="openTutOverlay(8)">
+          <div class="dash-tut-icon">🌐</div>
+          <div class="dash-tut-badge">STEP 8</div>
+          <div class="dash-tut-title">Installing Google Chrome</div>
+          <div class="dash-tut-meta">⏱ 5 min · Beginner</div>
+          <button class="dash-tut-btn">Start Tutorial →</button>
+        </div>
+        <div class="dash-tut-card glass" onclick="openTutOverlay(9)">
+          <div class="dash-tut-icon">🚂</div>
+          <div class="dash-tut-badge">STEP 9</div>
+          <div class="dash-tut-title">Deploy to Railway.app</div>
+          <div class="dash-tut-meta">⏱ 25 min · Intermediate</div>
+          <button class="dash-tut-btn">Start Tutorial →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ DOWNLOADS ══════════════ -->
+    <div class="dash-panel" data-panel="downloads">
+      <div class="dl-list">
+        <div class="dl-item glass" style="border-color:rgba(59,130,246,.2)">
+          <div class="dl-icon" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.25)">🐍</div>
+          <div class="dl-info">
+            <div class="dl-name" style="color:#60a5fa">ebay_titan_bot_v3.py</div>
+            <div class="dl-desc">Main bot file — production-ready Python automation script</div>
+            <div class="dl-size">18.4 KB · Python 3.10+</div>
+          </div>
+          <button class="btn-glow" style="padding:8px 20px;border-radius:9px;font-size:13px;flex-shrink:0">⬇ Download</button>
+        </div>
+        <div class="dl-item glass" style="border-color:rgba(16,185,129,.2)">
+          <div class="dl-icon" style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.25)">⚙️</div>
+          <div class="dl-info">
+            <div class="dl-name" style="color:#6ee7b7">.env.template</div>
+            <div class="dl-desc">Environment variables template — fill in your credentials</div>
+            <div class="dl-size">0.8 KB · Config file</div>
+          </div>
+          <button class="btn-glow" style="padding:8px 20px;border-radius:9px;font-size:13px;flex-shrink:0">⬇ Download</button>
+        </div>
+        <div class="dl-item glass" style="border-color:rgba(245,158,11,.2)">
+          <div class="dl-icon" style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.25)">📋</div>
+          <div class="dl-info">
+            <div class="dl-name" style="color:#fbbf24">requirements.txt</div>
+            <div class="dl-desc">All Python package dependencies — install with pip</div>
+            <div class="dl-size">0.2 KB · Config file</div>
+          </div>
+          <button class="btn-glow" style="padding:8px 20px;border-radius:9px;font-size:13px;flex-shrink:0">⬇ Download</button>
+        </div>
+        <div class="dl-item glass" style="border-color:rgba(167,139,250,.2)">
+          <div class="dl-icon" style="background:rgba(167,139,250,.15);border:1px solid rgba(167,139,250,.25)">🚂</div>
+          <div class="dl-info">
+            <div class="dl-name" style="color:#a78bfa">railway.json + Procfile</div>
+            <div class="dl-desc">Railway.app deployment configuration — run 24/7 for free</div>
+            <div class="dl-size">0.5 KB · Deployment</div>
+          </div>
+          <button class="btn-glow" style="padding:8px 20px;border-radius:9px;font-size:13px;flex-shrink:0">⬇ Download</button>
+        </div>
+        <div class="dl-item glass" style="border-color:rgba(6,182,212,.2)">
+          <div class="dl-icon" style="background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.25)">📖</div>
+          <div class="dl-info">
+            <div class="dl-name" style="color:#67e8f9">README.md</div>
+            <div class="dl-desc">Complete setup guide, usage, and customisation instructions</div>
+            <div class="dl-size">12.1 KB · Markdown</div>
+          </div>
+          <button class="btn-glow" style="padding:8px 20px;border-radius:9px;font-size:13px;flex-shrink:0">⬇ Download</button>
+        </div>
+      </div>
+      <div class="glass" style="margin-top:20px;padding:18px 22px;border-radius:14px;border-color:rgba(245,158,11,.2);background:rgba(245,158,11,.05)">
+        <p style="font-size:13px;color:#fbbf24">⚠️ <strong>Security reminder:</strong> Never commit your <code>.env</code> file to GitHub. Add it to <code>.gitignore</code> immediately.</p>
+      </div>
+    </div>
+
+    <!-- ══════════════ AI MENTOR ══════════════ -->
+    <div class="dash-panel" data-panel="ai">
+      <div class="ai-chat-container glass">
+        <div class="ai-chat-msgs" id="aiChatMsgs"></div>
+        <div class="chat-typing" id="aiTyping" style="display:none">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="ai-chat-footer">
+          <div class="ai-input-row">
+            <input type="text" id="aiChatInput" placeholder="Ask about the bot, errors, eBay API, Telegram setup... (English or Arabic)" autocomplete="off"/>
+            <button id="aiChatSend" class="btn-glow" style="padding:11px 22px;border-radius:10px;font-size:14px;flex-shrink:0">Send →</button>
+          </div>
+          <div class="ai-suggestions">
+            <button class="ai-sugg-btn">How do I get eBay API keys?</button>
+            <button class="ai-sugg-btn">My bot runs but sends nothing</button>
+            <button class="ai-sugg-btn">401 Unauthorized error fix</button>
+            <button class="ai-sugg-btn">كيف أشغّل البوت؟</button>
+            <button class="ai-sugg-btn">Deploy to Railway.app</button>
+            <button class="ai-sugg-btn">Explain the scoring system</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ EBAY API GUIDE ══════════════ -->
+    <div class="dash-panel" data-panel="ebay">
+      <div class="glass" style="padding:28px;border-radius:16px;margin-bottom:20px">
+        <div class="section-badge" style="margin-bottom:14px">🔑 eBay API Setup</div>
+        <h3 style="font-family:var(--font-d);font-weight:800;font-size:20px;margin-bottom:20px">Getting Your eBay API Credentials</h3>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Go to <strong>developer.ebay.com</strong> → sign in with your eBay account → click <strong>My Account</strong></div>
+          <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Navigate to <strong>Application Access Keys</strong> → select <strong>Production</strong> environment → click <strong>Generate App Credentials</strong></div>
+          <div class="tut-step warn"><span class="step-icon-sm">⚠</span><strong>Warning:</strong> Never share your App ID or Secret. Store only in your <code>.env</code> file which must never be committed to GitHub.</div>
+          <div class="tut-step code-block">
+            <div class="code-header">
+              <div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+              <span class="code-lang">.env — eBay credentials</span>
+              <button class="copy-btn" data-code="APP_ID=YourName-BotApp-PRD-xxxxxxxxx-xxxxxxxx&#10;SECRET=PRD-xxxxxxxxxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">Copy</button>
+            </div>
+            <pre><span class="c-var">APP_ID</span>=<span class="c-val">YourName-BotApp-PRD-xxxxxxxxx-xxxxxxxx</span>
+<span class="c-var">SECRET</span>=<span class="c-val">PRD-xxxxxxxxxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</span></pre>
+          </div>
+          <div class="tut-step info"><span class="step-icon-sm">ℹ</span>The bot uses the <strong>Browse API</strong> with OAuth client credentials flow. Token endpoint: <code>https://api.ebay.com/identity/v1/oauth2/token</code></div>
+          <div class="tut-step security"><span class="step-icon-sm">🔒</span>Enable <strong>IP restrictions</strong> in the eBay developer console to bind your credentials to your server IP only.</div>
+          <div class="tut-step code-block">
+            <div class="code-header">
+              <div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+              <span class="code-lang">python — OAuth token</span>
+              <button class="copy-btn" data-code="import requests, base64, os&#10;from dotenv import load_dotenv&#10;load_dotenv()&#10;&#10;credentials = base64.b64encode(&#10;    f&quot;{os.getenv('APP_ID')}:{os.getenv('SECRET')}&quot;.encode()&#10;).decode()&#10;&#10;response = requests.post(&#10;    'https://api.ebay.com/identity/v1/oauth2/token',&#10;    headers={'Authorization': f'Basic {credentials}', 'Content-Type': 'application/x-www-form-urlencoded'},&#10;    data={'grant_type': 'client_credentials', 'scope': 'https://api.ebay.com/oauth/api_scope'}&#10;)&#10;token = response.json().get('access_token')">Copy</button>
+            </div>
+            <pre><span class="c-comment"># Get OAuth token using your credentials</span>
+<span class="c-cmd">import requests, base64, os</span>
+<span class="c-cmd">from dotenv import load_dotenv</span>
+<span class="c-cmd">load_dotenv()</span>
+
+<span class="c-var">credentials</span> = base64.b64encode(
+    <span class="c-val">f"{os.getenv('APP_ID')}:{os.getenv('SECRET')}"</span>.encode()
+).decode()
+
+<span class="c-var">response</span> = requests.post(
+    <span class="c-val">'https://api.ebay.com/identity/v1/oauth2/token'</span>,
+    headers={<span class="c-val">'Authorization'</span>: <span class="c-val">f'Basic {credentials}'</span>},
+    data={<span class="c-val">'grant_type'</span>: <span class="c-val">'client_credentials'</span>}
+)
+<span class="c-var">token</span> = response.json().get(<span class="c-val">'access_token'</span>)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ TELEGRAM SETUP ══════════════ -->
+    <div class="dash-panel" data-panel="telegram">
+      <div class="glass" style="padding:28px;border-radius:16px;margin-bottom:20px">
+        <div class="section-badge" style="margin-bottom:14px">📱 Telegram Setup</div>
+        <h3 style="font-family:var(--font-d);font-weight:800;font-size:20px;margin-bottom:20px">Creating Your Telegram Bot</h3>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Open Telegram. Search for <strong>@BotFather</strong> — the official bot with a blue verification checkmark.</div>
+          <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Send <code>/newbot</code> → choose a display name → choose a username (must end in <code>bot</code>).</div>
+          <div class="tut-step code-block">
+            <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">Telegram — BotFather conversation</span></div>
+            <pre><span class="c-comment">You send:</span>    <span class="c-cmd">/newbot</span>
+<span class="c-comment">BotFather:</span>   <span class="c-out">Give your bot a name:</span>
+<span class="c-comment">You send:</span>    <span class="c-val">eBay Winner Bot</span>
+<span class="c-comment">BotFather:</span>   <span class="c-out">Choose a username (must end in 'bot'):</span>
+<span class="c-comment">You send:</span>    <span class="c-val">EbayWinnerAlert_bot</span>
+<span class="c-comment">BotFather:</span>   <span class="c-out">Done! Your API token:</span>
+<span class="c-warn">             5839201047:AAHxxxxxxxxxxxxxxxxxxxxxxxxxx</span></pre>
+          </div>
+          <div class="tut-step warn"><span class="step-icon-sm">⚠</span>Your bot token is a password. <strong>Never share it</strong>, never commit it to GitHub, never paste it in any chat.</div>
+          <div class="tut-step info"><span class="step-icon-sm">ℹ</span>To get your <strong>Chat ID</strong>: Search Telegram for <strong>@userinfobot</strong> → send <code>/start</code> → it replies with your numeric user ID.</div>
+          <div class="tut-step code-block">
+            <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">.env — Telegram credentials</span><button class="copy-btn" data-code="TELEGRAM_TOKEN=5839201047:AAHxxxxxxxxxxxxxxxxxxxxxxxxxx&#10;CHAT_ID=123456789">Copy</button></div>
+            <pre><span class="c-var">TELEGRAM_TOKEN</span>=<span class="c-val">5839201047:AAHxxxxxxxxxxxxxxxxxxxxxxxxxx</span>
+<span class="c-var">CHAT_ID</span>=<span class="c-val">123456789</span></pre>
+          </div>
+          <div class="tut-step security"><span class="step-icon-sm">🔒</span>For maximum privacy, create a <strong>private Telegram channel</strong>, add your bot as admin, and use the channel ID (starts with <code>-100...</code>) instead of your personal ID.</div>
+          <div class="tut-step ar-note" dir="rtl">📌 احفظ الـ Token والـ Chat ID في ملف <code>.env</code> فقط — لا تشاركهما مع أحد.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ BOT INSTALLATION ══════════════ -->
+    <div class="dash-panel" data-panel="botinstall">
+      <div class="glass" style="padding:28px;border-radius:16px;margin-bottom:20px">
+        <div class="section-badge" style="margin-bottom:14px">🤖 Bot Installation</div>
+        <h3 style="font-family:var(--font-d);font-weight:800;font-size:20px;margin-bottom:20px">Installing &amp; Running the Bot</h3>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Download all files from the Downloads tab. Place them in a single project folder.</div>
+          <div class="tut-step code-block">
+            <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash — setup</span><button class="copy-btn" data-code="# 1. Create project folder&#10;mkdir ebay-titan-bot&#10;cd ebay-titan-bot&#10;&#10;# 2. Install dependencies&#10;pip install -r requirements.txt&#10;&#10;# 3. Copy credentials into .env&#10;cp .env.template .env&#10;# Edit .env with your APP_ID, SECRET, TELEGRAM_TOKEN, CHAT_ID&#10;&#10;# 4. Run the bot&#10;python ebay_titan_bot_v3.py">Copy</button></div>
+            <pre><span class="c-comment"># 1. Create project folder</span>
+<span class="c-cmd">mkdir ebay-titan-bot && cd ebay-titan-bot</span>
+
+<span class="c-comment"># 2. Install dependencies</span>
+<span class="c-cmd">pip install -r requirements.txt</span>
+
+<span class="c-comment"># 3. Configure .env</span>
+<span class="c-cmd">cp .env.template .env</span>
+<span class="c-comment"># Edit .env — add your APP_ID, SECRET, TELEGRAM_TOKEN, CHAT_ID</span>
+
+<span class="c-comment"># 4. Run the bot!</span>
+<span class="c-cmd">python ebay_titan_bot_v3.py</span></pre>
+          </div>
+          <div class="tut-step success"><span class="step-icon-sm">✅</span>Expected startup output: <code>[INFO] eBay Titan Bot v3 Starting... OAuth token acquired ✓</code></div>
+          <div class="tut-step info"><span class="step-icon-sm">ℹ</span><strong>For 24/7 cloud deployment (Railway.app):</strong></div>
+          <div class="tut-step code-block">
+            <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash — Railway deploy</span><button class="copy-btn" data-code="# Install Railway CLI&#10;npm install -g @railway/cli&#10;&#10;# Login&#10;railway login&#10;&#10;# Initialize project&#10;railway init&#10;&#10;# Set environment variables via Railway dashboard (NOT in code)&#10;# Then deploy:&#10;railway up">Copy</button></div>
+            <pre><span class="c-cmd">npm install -g @railway/cli</span>
+<span class="c-cmd">railway login</span>
+<span class="c-cmd">railway init</span>
+<span class="c-comment"># Add env vars in Railway dashboard, then:</span>
+<span class="c-cmd">railway up</span></pre>
+          </div>
+          <div class="tut-step warn"><span class="step-icon-sm">⚠</span>On Railway, set your <code>APP_ID</code>, <code>SECRET</code>, <code>TELEGRAM_TOKEN</code>, and <code>CHAT_ID</code> as <strong>environment variables</strong> in the dashboard. Never put credentials in your code files.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ SUPPORT ══════════════ -->
+    <div class="dash-panel" data-panel="support">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
+        <div class="glass" style="padding:24px;border-radius:16px;text-align:center">
+          <div style="font-size:36px;margin-bottom:12px">📧</div>
+          <h3 style="font-family:var(--font-d);font-weight:700;font-size:16px;margin-bottom:8px">Email Support</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Get help from our team within 24 hours</p>
+          <a href="mailto:ebaysupporthunter@gmail.com" class="btn-glow" style="padding:10px 22px;font-size:13px">ebaysupporthunter@gmail.com</a>
+        </div>
+        <div class="glass" style="padding:24px;border-radius:16px;text-align:center">
+          <div style="font-size:36px;margin-bottom:12px">🤖</div>
+          <h3 style="font-family:var(--font-d);font-weight:700;font-size:16px;margin-bottom:8px">AI Mentor</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Instant answers, 24/7, in any language</p>
+          <button class="btn-glow" style="padding:10px 22px;font-size:13px" onclick="setDashPanel('ai')">Open AI Mentor →</button>
+        </div>
+      </div>
+      <!-- Common errors quick ref -->
+      <div class="glass" style="padding:26px;border-radius:16px">
+        <h3 style="font-family:var(--font-d);font-weight:800;font-size:17px;margin-bottom:18px">🔧 Quick Error Reference</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>SyntaxError: invalid syntax</strong> — Curly/smart quotes in code. Always copy commands from this platform.</div>
+          <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>ModuleNotFoundError</strong> — Run <code>pip install -r requirements.txt</code> again.</div>
+          <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>401 Unauthorized (eBay)</strong> — APP_ID or SECRET is wrong. Re-copy from developer.ebay.com exactly.</div>
+          <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>telegram.error.Unauthorized</strong> — Token is invalid. Generate a new one via <code>/token</code> in BotFather.</div>
+          <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>Bot runs, sends nothing</strong> — Lower <code>MIN_SCORE = 30</code> temporarily to test alerts work.</div>
+          <div class="tut-step warn"><span class="step-icon-sm">⚠</span>Still stuck? Ask the AI Mentor or email <a href="mailto:ebaysupporthunter@gmail.com" style="color:var(--neon)">ebaysupporthunter@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ PROFILE ══════════════ -->
+    <div class="dash-panel" data-panel="profile">
+      <div class="glass" style="padding:32px;border-radius:18px;max-width:520px">
+        <div style="display:flex;align-items:center;gap:18px;margin-bottom:24px">
+          <div class="profile-avatar" id="profileAvatar">U</div>
+          <div>
+            <div style="font-family:var(--font-d);font-weight:800;font-size:20px" id="profileName">Member</div>
+            <div style="color:var(--neon);font-size:13px;margin-top:3px">✓ Lifetime Access</div>
+            <div class="dash-user-email" style="font-size:12px;color:var(--muted);margin-top:2px"></div>
+          </div>
+        </div>
+
+        <!-- Phase 2 — Workspace ownership card -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px">
+          <div style="background:rgba(124,58,237,.06);border:1px solid var(--border);border-radius:12px;padding:14px 16px">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Workspace</div>
+            <div class="dash-workspace-name" style="font-size:15px;font-weight:700;color:var(--text)">—</div>
+          </div>
+          <div style="background:rgba(124,58,237,.06);border:1px solid var(--border);border-radius:12px;padding:14px 16px">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Plan</div>
+            <div class="dash-plan-label" style="font-size:15px;font-weight:700;color:var(--neon)">—</div>
+          </div>
+          <div style="background:rgba(124,58,237,.06);border:1px solid var(--border);border-radius:12px;padding:14px 16px">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Country</div>
+            <div class="dash-country" style="font-size:15px;font-weight:700;color:var(--text)">—</div>
+          </div>
+          <div style="background:rgba(124,58,237,.06);border:1px solid var(--border);border-radius:12px;padding:14px 16px">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Member Since</div>
+            <div class="dash-member-since" style="font-size:15px;font-weight:700;color:var(--text)">—</div>
+          </div>
+          <div style="background:rgba(124,58,237,.06);border:1px solid var(--border);border-radius:12px;padding:14px 16px;grid-column:1 / -1">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Scans Remaining Today</div>
+            <div class="dash-scans-remaining" style="font-size:15px;font-weight:700;color:#6ee7b7">—</div>
+          </div>
+        </div>
+
+        <div class="profile-form">
+          <div>
+            <label>Full Name</label>
+            <input type="text" id="profileNameInput" placeholder="Your full name" autocomplete="name"/>
+          </div>
+          <div>
+            <label>Email Address</label>
+            <input type="email" id="profileEmailInput" placeholder="your@email.com" autocomplete="email"/>
+          </div>
+          <div>
+            <label>New Password <span style="font-weight:400;color:var(--muted)">(leave blank to keep current)</span></label>
+            <input type="password" placeholder="New password (min 8 chars)" autocomplete="new-password"/>
+          </div>
+          <button class="btn-glow" style="padding:13px;border-radius:11px;font-size:15px" onclick="saveProfile()">Save Changes →</button>
+        </div>
+        <div id="profileSaved" style="display:none;margin-top:14px;padding:12px 16px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);border-radius:10px;font-size:13px;color:#6ee7b7">
+          ✅ Profile updated successfully.
+        </div>
+      </div>
+    </div>
+
+  </main><!-- /dash-main -->
+</div><!-- /dash-layout -->
+
+<!-- ══════════════ TUTORIAL OVERLAY ══════════════ -->
+<div class="tut-overlay" id="tutOverlay" role="dialog" aria-modal="true" aria-label="Tutorial">
+  <div class="tut-overlay-inner">
+    <div class="tut-overlay-header">
+      <div>
+        <div class="section-badge" id="overlayBadge">STEP 1</div>
+        <h3 id="overlayTitle" style="font-family:var(--font-d);font-weight:800;font-size:20px;margin-top:6px"></h3>
+      </div>
+      <button class="tut-overlay-close" onclick="closeTutOverlay()">✕</button>
+    </div>
+    <div class="tut-overlay-body" id="overlayBody"></div>
+  </div>
+</div><!-- /tutOverlay -->
+</div><!-- /dashMainContent -->
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="i18n.js"></script>
+<script src="device.js"></script>
+<script src="main.js"></script>
+<script src="tour.js"></script>
+<script>
+"use strict";
+
+/* Panel meta */
+const panelMeta = {
+  overview:   { title:"Dashboard Overview",   sub:"Welcome back — your eBay Titan AI platform" },
+  tutorials:  { title:"Tutorials",            sub:"8 step-by-step guides — English & Arabic" },
+  downloads:  { title:"Downloads",            sub:"All files included with your lifetime access" },
+  ai:         { title:"AI Mentor",            sub:"Ask anything — instant answers in any language" },
+  ebay:       { title:"eBay API Guide",       sub:"Set up your eBay developer credentials" },
+  telegram:   { title:"Telegram Setup",       sub:"Create and configure your Telegram bot" },
+  botinstall: { title:"Bot Installation",     sub:"Install, configure, and deploy the bot" },
+  support:    { title:"Support Center",       sub:"Get help from our team or AI mentor" },
+  profile:    { title:"My Profile",           sub:"Manage your account settings" },
+};
+
+window.setDashPanel = function(name) {
+  document.querySelectorAll(".dash-panel").forEach(p => p.classList.toggle("active", p.dataset.panel === name));
+  document.querySelectorAll(".dash-nav-btn[data-panel]").forEach(b => b.classList.toggle("active", b.dataset.panel === name));
+  const meta = panelMeta[name] || {};
+  const t = document.getElementById("panelTitle"), s = document.getElementById("panelSubtitle");
+  if (t) t.textContent = meta.title || name;
+  if (s) s.textContent = meta.sub || "";
+  try { sessionStorage.setItem("titan_last_panel", name); } catch(e) {}
+  const sidebar = document.getElementById("dashSidebar");
+  if (sidebar && window.innerWidth <= 900) sidebar.classList.remove("open");
+};
+
+document.querySelectorAll(".dash-nav-btn[data-panel]").forEach(btn => {
+  btn.addEventListener("click", () => setDashPanel(btn.dataset.panel));
+});
+
+/* Restore last panel */
+(function(){
+  const last = sessionStorage.getItem("titan_last_panel") || "overview";
+  setDashPanel(last);
+})();
+
+/* Sidebar toggle */
+const sidebarToggle = document.getElementById("sidebarToggle");
+const dashSidebar   = document.getElementById("dashSidebar");
+if (sidebarToggle && dashSidebar) {
+  sidebarToggle.addEventListener("click", () => dashSidebar.classList.toggle("open"));
+  document.addEventListener("click", e => {
+    if (dashSidebar.classList.contains("open") && !dashSidebar.contains(e.target) && !sidebarToggle.contains(e.target))
+      dashSidebar.classList.remove("open");
+  });
+}
+
+/* Logout */
+document.getElementById("dashLogout")?.addEventListener("click", () => {
+  try { sessionStorage.removeItem("titan_session"); } catch(e){}
+  location.replace("login.html?reason=logout");
+});
+
+/* Profile */
+function saveProfile() {
+  const el = document.getElementById("profileSaved");
+  if (el) { el.style.display = "block"; setTimeout(() => el.style.display = "none", 3000); }
+}
+
+/* Set user email display */
+(function(){
+  try {
+    const s = JSON.parse(sessionStorage.getItem("titan_session") || "null");
+    if (s?.email) {
+      document.querySelectorAll(".dash-user-email").forEach(el => el.textContent = s.email);
+      const emailInput = document.getElementById("profileEmailInput");
+      if (emailInput) emailInput.value = s.email;
+      const av = document.getElementById("profileAvatar");
+      if (av) av.textContent = s.email[0].toUpperCase();
+    }
+  } catch(e){}
+})();
+
+/* Tutorial overlay data */
+const tutData = [
+  {
+    badge:"STEP 1", title:"🔑 Getting eBay API Keys",
+    html:`
+    <div class="tut-steps">
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Go to <strong>developer.ebay.com</strong> → sign in with your eBay account → click <strong>My Account</strong>.</div>
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Navigate to <strong>Application Access Keys</strong> → select <strong>Production</strong> → click <strong>Generate App Credentials</strong>.</div>
+      <div class="tut-step warn"><span class="step-icon-sm">⚠</span>Never share your App ID or Secret. Add to <code>.env</code> only.</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">.env</span><button class="copy-btn" data-code="APP_ID=YourName-BotApp-PRD-xxxxxxxxx&#10;SECRET=PRD-xxxxxxxxxxxxxxxxxxxx">Copy</button></div>
+        <pre><span class="c-var">APP_ID</span>=<span class="c-val">YourName-BotApp-PRD-xxxxxxxxx</span>
+<span class="c-var">SECRET</span>=<span class="c-val">PRD-xxxxxxxxxxxxxxxxxxxx</span></pre>
+      </div>
+      <div class="tut-step security"><span class="step-icon-sm">🔒</span>Enable IP restrictions in the eBay developer console to lock credentials to your server IP.</div>
+    </div>`
+  },
+  {
+    badge:"STEP 2", title:"💻 Installing VSCode",
+    html:`
+    <div class="tut-steps">
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Download VSCode from <strong>code.visualstudio.com</strong> for your OS.</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash — Linux</span><button class="copy-btn" data-code="sudo apt update && sudo apt install code">Copy</button></div>
+        <pre><span class="c-cmd">sudo apt update && sudo apt install code</span></pre>
+      </div>
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Open VSCode → <kbd>Ctrl+Shift+X</kbd> → install <strong>Python</strong> and <strong>Pylance</strong> extensions.</div>
+      <div class="tut-step warn"><span class="step-icon-sm">⚠</span>Always open your project <em>folder</em> (File → Open Folder), not a single file.</div>
+    </div>`
+  },
+  {
+    badge:"STEP 3", title:"🐍 Installing Python",
+    html:`
+    <div class="tut-steps">
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Download Python 3.10+ from <strong>python.org/downloads</strong>.</div>
+      <div class="tut-step warn"><span class="step-icon-sm">⚠</span><strong>Windows:</strong> Check <em>"Add Python to PATH"</em> before clicking Install Now!</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash</span><button class="copy-btn" data-code="python --version&#10;python -m pip install --upgrade pip">Copy</button></div>
+        <pre><span class="c-cmd">python --version</span>    <span class="c-comment"># Should show 3.10+</span>
+<span class="c-cmd">python -m pip install --upgrade pip</span></pre>
+      </div>
+    </div>`
+  },
+  {
+    badge:"STEP 4", title:"📦 Installing Python Packages",
+    html:`
+    <div class="tut-steps">
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Open terminal in VSCode (<kbd>Ctrl+`</kbd>) and run:</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash</span><button class="copy-btn" data-code="pip install requests python-dotenv python-telegram-bot schedule">Copy</button></div>
+        <pre><span class="c-cmd">pip install requests python-dotenv python-telegram-bot schedule</span></pre>
+      </div>
+      <div class="tut-step success"><span class="step-icon-sm">✅</span>All 4 packages should show "Successfully installed".</div>
+      <div class="tut-step warn"><span class="step-icon-sm">⚠</span>On macOS/Linux use <code>pip3</code> instead of <code>pip</code> if needed.</div>
+    </div>`
+  },
+  {
+    badge:"STEP 5", title:"📱 Creating Telegram Bot",
+    html:`
+    <div class="tut-steps">
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Open Telegram → search <strong>@BotFather</strong> → send <code>/newbot</code>.</div>
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Choose a name and username ending in <code>bot</code>. Save the token BotFather gives you.</div>
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Search <strong>@userinfobot</strong> → send <code>/start</code> → note your Chat ID number.</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">.env</span><button class="copy-btn" data-code="TELEGRAM_TOKEN=1234567890:AAHxxxxxxxxxxx&#10;CHAT_ID=123456789">Copy</button></div>
+        <pre><span class="c-var">TELEGRAM_TOKEN</span>=<span class="c-val">1234567890:AAHxxxxxxxxxxx</span>
+<span class="c-var">CHAT_ID</span>=<span class="c-val">123456789</span></pre>
+      </div>
+      <div class="tut-step warn"><span class="step-icon-sm">⚠</span>Your token is a password. Never share or commit it.</div>
+    </div>`
+  },
+  {
+    badge:"STEP 6", title:"📄 Creating the .env File",
+    html:`
+    <div class="tut-steps">
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>In your project folder create a file named exactly <code>.env</code> (dot included).</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">.env — complete template</span><button class="copy-btn" data-code="APP_ID=YourEbayAppID-PRD-xxxxxxxxx&#10;SECRET=PRD-xxxxxxxxxxxxxxxxxxxxxxxx&#10;TELEGRAM_TOKEN=YOUR_BOT_TOKEN&#10;CHAT_ID=YOUR_CHAT_ID">Copy</button></div>
+        <pre><span class="c-var">APP_ID</span>=<span class="c-val">YourEbayAppID-PRD-xxxxxxxxx</span>
+<span class="c-var">SECRET</span>=<span class="c-val">PRD-xxxxxxxxxxxxxxxxxxxxxxxx</span>
+<span class="c-var">TELEGRAM_TOKEN</span>=<span class="c-val">YOUR_BOT_TOKEN</span>
+<span class="c-var">CHAT_ID</span>=<span class="c-val">YOUR_CHAT_ID</span></pre>
+      </div>
+      <div class="tut-step warn"><span class="step-icon-sm">⚠</span>Add <code>.env</code> to <code>.gitignore</code> immediately!</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash</span><button class="copy-btn" data-code="echo '.env' >> .gitignore">Copy</button></div>
+        <pre><span class="c-cmd">echo '.env' >> .gitignore</span></pre>
+      </div>
+    </div>`
+  },
+  {
+    badge:"STEP 7", title:"🚀 Running the Bot",
+    html:`
+    <div class="tut-steps">
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Ensure <code>.env</code> is complete and all packages installed.</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash</span><button class="copy-btn" data-code="python ebay_titan_bot_v3.py">Copy</button></div>
+        <pre><span class="c-cmd">python ebay_titan_bot_v3.py</span></pre>
+      </div>
+      <div class="tut-step success"><span class="step-icon-sm">✅</span>Expected: <code>[INFO] eBay Titan Bot v3 Starting... OAuth token acquired ✓</code></div>
+      <div class="tut-step warn"><span class="step-icon-sm">⚠</span>No alerts? Set <code>MIN_SCORE = 30</code> temporarily to confirm alerts work.</div>
+    </div>`
+  },
+  {
+    badge:"REFERENCE", title:"🔧 Common Errors & Fixes",
+    html:`
+    <div class="tut-steps">
+      <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>SyntaxError</strong> — Curly quotes in code. Copy commands only from this platform.</div>
+      <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>ModuleNotFoundError</strong> — Run <code>pip install -r requirements.txt</code>.</div>
+      <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>401 Unauthorized</strong> — Wrong APP_ID/SECRET. Re-copy from developer.ebay.com.</div>
+      <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>telegram.error.Unauthorized</strong> — Invalid token. Regenerate via <code>/token</code> in BotFather.</div>
+      <div class="tut-step error"><span class="step-icon-sm">❌</span><strong>No products sent</strong> — Lower <code>MIN_SCORE = 30</code> to test, then raise it.</div>
+      <div class="tut-step warn"><span class="step-icon-sm">⚠</span>Still stuck? Ask the AI Mentor or email <a href="mailto:ebaysupporthunter@gmail.com" style="color:var(--neon)">ebaysupporthunter@gmail.com</a></div>
+    </div>`
+  },
+  {
+    badge:"STEP 8", title:"🌐 Installing Google Chrome",
+    html:`
+    <div class="tut-steps">
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Go to <strong>google.com/chrome</strong> and click <strong>Download Chrome</strong> for your operating system.</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash — Linux</span><button class="copy-btn" data-code="wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb&#10;sudo dpkg -i google-chrome-stable_current_amd64.deb">Copy</button></div>
+        <pre><span class="c-cmd">wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb</span>
+<span class="c-cmd">sudo dpkg -i google-chrome-stable_current_amd64.deb</span></pre>
+      </div>
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span><strong>Windows/Mac:</strong> Run the downloaded installer. Chrome installs automatically — no configuration needed.</div>
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Chrome is recommended for accessing <strong>developer.ebay.com</strong> and the eBay developer portal — it works best with Google-authenticated services.</div>
+      <div class="tut-step success"><span class="step-icon-sm">✅</span>Once installed, open Chrome and navigate to developer.ebay.com to sign in with your eBay account.</div>
+      <div class="tut-step warn"><span class="step-icon-sm">⚠</span>Chrome is optional — Firefox and Edge also work fine. It is not required to run the Python bot.</div>
+    </div>`
+  },
+  {
+    badge:"STEP 9", title:"🚂 Deploy to Railway.app",
+    html:`
+    <div class="tut-steps">
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Railway.app lets you run the bot 24/7 in the cloud for free. First, create a free account at <strong>railway.app</strong> using your GitHub account.</div>
+      <div class="tut-step info"><span class="step-icon-sm">ℹ</span>Push your bot code to a <strong>private</strong> GitHub repository. Make sure <code>.env</code> is in your <code>.gitignore</code> — never push credentials to GitHub.</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">bash — Railway CLI</span><button class="copy-btn" data-code="npm install -g @railway/cli&#10;railway login&#10;railway init&#10;railway up">Copy</button></div>
+        <pre><span class="c-cmd">npm install -g @railway/cli</span>
+<span class="c-cmd">railway login</span>
+<span class="c-cmd">railway init</span>
+<span class="c-cmd">railway up</span></pre>
+      </div>
+      <div class="tut-step warn"><span class="step-icon-sm">⚠</span><strong>Add your credentials as Railway env variables</strong> — NOT in code files. Go to your project in Railway → Variables tab → add: APP_ID, SECRET, TELEGRAM_TOKEN, CHAT_ID.</div>
+      <div class="tut-step code-block">
+        <div class="code-header"><div class="code-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div><span class="code-lang">Procfile</span><button class="copy-btn" data-code="worker: python ebay_titan_bot_v3.py">Copy</button></div>
+        <pre><span class="c-var">worker</span>: <span class="c-val">python ebay_titan_bot_v3.py</span></pre>
+      </div>
+      <div class="tut-step success"><span class="step-icon-sm">✅</span>Once deployed, Railway runs the bot automatically. Check the Logs tab in Railway to confirm it is running and sending alerts.</div>
+      <div class="tut-step ar-note" dir="rtl">📌 تأكد من إضافة متغيرات البيئة في لوحة Railway — لا تضعها في الكود أبداً.</div>
+    </div>`
+  }
+];
+
+window.openTutOverlay = function(idx) {
+  const d = tutData[idx];
+  if (!d) return;
+  document.getElementById("overlayBadge").textContent = d.badge;
+  document.getElementById("overlayTitle").textContent = d.title;
+  document.getElementById("overlayBody").innerHTML = d.html;
+  document.getElementById("tutOverlay").classList.add("open");
+  /* Re-init copy buttons inside overlay */
+  document.querySelectorAll("#tutOverlay .copy-btn").forEach(btn => {
+    btn.onclick = () => {
+      const code = btn.dataset.code || btn.closest(".tut-step")?.querySelector("pre")?.textContent || "";
+      navigator.clipboard?.writeText(code).then(() => {
+        btn.textContent = "✓ Copied";
+        setTimeout(() => btn.textContent = "Copy", 2000);
+      });
+    };
+  });
+};
+
+window.closeTutOverlay = function() {
+  document.getElementById("tutOverlay").classList.remove("open");
+};
+
+document.getElementById("tutOverlay")?.addEventListener("click", e => {
+  if (e.target === document.getElementById("tutOverlay")) closeTutOverlay();
+});
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeTutOverlay(); });
+
+/* ════════════════════════════════════════════════
+   PROGRESS TRACKING SYSTEM
+   Stored in Firestore under users/{uid}/progress
+   Falls back to localStorage for offline use
+════════════════════════════════════════════════ */
+
+const LESSON_DATA = [
+  { id: 0, title: "Getting eBay API Keys",       badge: "STEP 1",  mins: 15, icon: "🔑" },
+  { id: 1, title: "Installing VSCode",            badge: "STEP 2",  mins: 10, icon: "💻" },
+  { id: 2, title: "Installing Python",            badge: "STEP 3",  mins: 10, icon: "🐍" },
+  { id: 3, title: "Python Packages",              badge: "STEP 4",  mins: 8,  icon: "📦" },
+  { id: 4, title: "Telegram BotFather",           badge: "STEP 5",  mins: 12, icon: "📱" },
+  { id: 5, title: "Creating .env File",           badge: "STEP 6",  mins: 8,  icon: "📄" },
+  { id: 6, title: "Running the Bot",              badge: "STEP 7",  mins: 20, icon: "🚀" },
+  { id: 7, title: "Common Errors & Fixes",        badge: "REF",     mins: 0,  icon: "🔧" },
+  { id: 8, title: "Installing Google Chrome",     badge: "STEP 8",  mins: 5,  icon: "🌐" },
+  { id: 9, title: "Deploy to Railway.app",        badge: "STEP 9",  mins: 25, icon: "🚂" },
+];
+
+let completedLessons = new Set();
+
+// Load progress from localStorage (Firebase sync happens in main.js after auth)
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem("titan_progress");
+    if (saved) {
+      const arr = JSON.parse(saved);
+      if (Array.isArray(arr)) completedLessons = new Set(arr);
+    }
+  } catch(_) {}
+  updateProgressUI();
+}
+
+// Save progress to localStorage + Firestore
+async function saveProgress() {
+  try { localStorage.setItem("titan_progress", JSON.stringify([...completedLessons])); } catch(_) {}
+
+  // Sync to Firestore if Firebase is available
+  if (window.titanAuth && window._titanUser) {
+    try {
+      await titanAuth.updateUserDoc(window._titanUser.uid, {
+        progress: [...completedLessons],
+        lastActivity: new Date().toISOString()
+      });
+    } catch(_) {}
+  }
+}
+
+// Mark a lesson as complete
+window.markComplete = function(lessonId) {
+  completedLessons.add(lessonId);
+  updateProgressUI();
+  saveProgress();
+  // Update tutorial card visual
+  const card = document.querySelector(`.dash-tut-card[data-lesson="${lessonId}"]`);
+  if (card) {
+    card.style.borderColor = "rgba(16,185,129,.35)";
+    const btn = card.querySelector(".dash-tut-btn");
+    if (btn) { btn.textContent = "✓ Completed"; btn.style.background = "rgba(16,185,129,.15)"; btn.style.color = "#6ee7b7"; btn.style.borderColor = "rgba(16,185,129,.25)"; }
+  }
+  showToast(`✅ "${LESSON_DATA[lessonId]?.title}" marked complete!`, "success");
+};
+
+// Reset all progress
+window.resetProgress = function() {
+  if (!confirm("Reset all tutorial progress? This cannot be undone.")) return;
+  completedLessons.clear();
+  updateProgressUI();
+  saveProgress();
+  // Reset all card styles
+  document.querySelectorAll(".dash-tut-card").forEach(card => {
+    card.style.borderColor = "";
+    const btn = card.querySelector(".dash-tut-btn");
+    if (btn) { btn.textContent = "Start Tutorial →"; btn.style.cssText = ""; }
+  });
+  showToast("Progress reset.", "info");
+};
+
+function updateProgressUI() {
+  const total     = LESSON_DATA.filter(l => l.id !== 7).length; // don't count reference
+  const completed = [...completedLessons].filter(id => id !== 7).length;
+  const pct       = total > 0 ? Math.round((completed / total) * 100) : 0;
+  const minsLeft  = LESSON_DATA.filter(l => !completedLessons.has(l.id) && l.mins > 0)
+                               .reduce((sum, l) => sum + l.mins, 0);
+
+  // Main progress fill
+  ["mainProgressFill","tutProgressFill"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.width = pct + "%";
+  });
+  ["progressPct","tutProgressPct"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = pct + "%";
+  });
+  const lcEl = document.getElementById("lessonsCompleted");
+  const tpEl = document.getElementById("tutProgressText");
+  const text = `${completed} of ${total} lessons completed`;
+  if (lcEl) lcEl.textContent = text;
+  if (tpEl) tpEl.textContent = text;
+
+  const etEl = document.getElementById("estimatedTime");
+  if (etEl) etEl.textContent = minsLeft > 0 ? `~${minsLeft} min remaining` : "Course complete! 🎉";
+
+  const statEl = document.getElementById("statTutorials");
+  if (statEl) statEl.textContent = `${completed} / ${total}`;
+
+  // Find next uncompleted lesson
+  const nextLesson = LESSON_DATA.find(l => !completedLessons.has(l.id) && l.id !== 7) || LESSON_DATA[0];
+  const numEl   = document.getElementById("nextLessonNum");
+  const titleEl = document.getElementById("nextLessonTitle");
+  const metaEl  = document.getElementById("nextLessonMeta");
+  if (numEl)   numEl.textContent   = nextLesson.badge;
+  if (titleEl) titleEl.textContent = nextLesson.title;
+  if (metaEl)  metaEl.textContent  = `⏱ ${nextLesson.mins} min · Beginner · ${nextLesson.badge}`;
+}
+
+// Add data-lesson attribute to tutorial cards for progress tracking
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".dash-tut-card").forEach((card, i) => {
+    card.dataset.lesson = i;
+    if (completedLessons.has(i)) {
+      card.style.borderColor = "rgba(16,185,129,.35)";
+      const btn = card.querySelector(".dash-tut-btn");
+      if (btn) { btn.textContent = "✓ Completed"; btn.style.background = "rgba(16,185,129,.15)"; btn.style.color = "#6ee7b7"; btn.style.borderColor = "rgba(16,185,129,.25)"; }
+    }
+  });
+});
+
+loadProgress();
+
+// Also add "mark complete" button to overlay when it opens
+const origOpenTut = window.openTutOverlay;
+window.openTutOverlay = function(idx) {
+  origOpenTut(idx);
+  // Add mark complete button to overlay header
+  const header = document.querySelector(".tut-overlay-header");
+  if (header && !header.querySelector(".mark-complete-btn")) {
+    const btn = document.createElement("button");
+    btn.className = "mark-complete-btn btn-ghost";
+    btn.style.cssText = "font-size:12px;padding:7px 14px;border-color:rgba(16,185,129,.3);color:#6ee7b7;margin-right:8px";
+    btn.textContent = completedLessons.has(idx) ? "✓ Completed" : "Mark Complete";
+    btn.onclick = () => { markComplete(idx); btn.textContent = "✓ Completed"; };
+    header.insertBefore(btn, document.getElementById("overlayBadge").parentElement || header.firstChild);
+  } else if (header) {
+    const btn = header.querySelector(".mark-complete-btn");
+    if (btn) btn.textContent = completedLessons.has(idx) ? "✓ Completed" : "Mark Complete";
+  }
+};
+
+/* ════════════════════════════════════════════════
+   TOAST NOTIFICATION SYSTEM
+════════════════════════════════════════════════ */
+(function() {
+  const container = document.createElement("div");
+  container.className = "toast-container";
+  container.id = "toastContainer";
+  document.body.appendChild(container);
+})();
+
+window.showToast = function(message, type = "info", duration = 3500) {
+  const container = document.getElementById("toastContainer");
+  if (!container) return;
+
+  const icons = { success: "✅", error: "❌", info: "ℹ️", warning: "⚠️" };
+  const toast = document.createElement("div");
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span>${icons[type] || "ℹ️"}</span><span style="flex:1">${message}</span>`;
+
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.animation = "slideInRight .3s reverse";
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+};
+
+/* ════════════════════════════════════════════════
+   OVERRIDE setDashPanel to update panel title
+   and show toast on first visit to each panel
+════════════════════════════════════════════════ */
+const _origSetPanel = window.setDashPanel;
+const _visitedPanels = new Set();
+window.setDashPanel = function(name) {
+  _origSetPanel(name);
+  // First visit hints
+  if (!_visitedPanels.has(name)) {
+    _visitedPanels.add(name);
+    const hints = {
+      downloads: "💡 All files are ready to download — start with bot_v3.py",
+      ai: "🤖 AI Mentor is powered by Claude. Ask in English or Arabic!",
+      tutorials: "📚 Click any lesson to open it, then mark it complete when done.",
+    };
+    if (hints[name]) {
+      setTimeout(() => showToast(hints[name], "info"), 600);
+    }
+  }
+};
+
+</script>
+</body>
+</html>

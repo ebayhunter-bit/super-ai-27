@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "bash build.sh",
+  "outputDirectory": "dist",
+  "installCommand": "echo 'no install'",
+  "rewrites": [
+    { "source": "/api/ai-chat", "destination": "/api/ai-chat" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Frame-Options",        "value": "DENY" },
+      { "key": "X-Content-Type-Options",  "value": "nosniff" },
+      { "key": "Referrer-Policy",         "value": "strict-origin-when-cross-origin" }
+    ]},
+    { "source": "/dashboard.html", "headers": [{ "key": "Cache-Control", "value": "no-store, private" }]},
+    { "source": "/admin.html",     "headers": [{ "key": "Cache-Control", "value": "no-store, private" }]},
+    { "source": "/login.html",     "headers": [{ "key": "Cache-Control", "value": "no-store" }]},
+    { "source": "/styles.css",     "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]},
+    { "source": "/site.css",       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]}
+  ]
+}

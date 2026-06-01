@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="eBay Titan AI FAQ — Frequently asked questions about the platform, tutorials, payment and bot setup."/>
+<title>FAQ — eBay Titan AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div class="orb-container" aria-hidden="true">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">EBAY <span class="neon-text">TITAN AI</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="features.html" class="nav-link">Features</a>
+      <a href="index.html#tutorials" class="nav-link">Tutorials</a>
+      <a href="index.html#pricing" class="nav-link">Pricing</a>
+      <a href="faq.html" class="nav-link" style="color:var(--neon)">FAQ</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+          <span id="currentLangFlag">🇺🇸</span><span id="currentLangCode">EN</span>
+          <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-option active" data-lang="en">🇺🇸 English</button>
+          <button class="lang-option" data-lang="ar">🇸🇦 العربية</button>
+          <button class="lang-option" data-lang="he">🇮🇱 עברית</button>
+          <button class="lang-option" data-lang="fr">🇫🇷 Français</button>
+          <button class="lang-option" data-lang="es">🇪🇸 Español</button>
+          <button class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
+        </div>
+      </div>
+      <a href="login.html" class="btn-ghost">Login</a>
+      <a href="index.html#pricing" class="btn-glow">Get Access →</a>
+    </div>
+  </div>
+</nav>
+
+<section style="padding:130px 24px 60px;text-align:center;position:relative;z-index:1">
+  <div class="container-sm">
+    <div class="section-badge fade-up">❓ Help Center</div>
+    <h1 class="section-title fade-up-d1" style="margin-top:14px;font-size:clamp(32px,6vw,58px)">Frequently Asked<br/><span class="neon-text">Questions</span></h1>
+    <p class="fade-up-d2" style="font-size:17px;color:var(--muted);margin:16px auto 0;line-height:1.8;max-width:540px">Everything you need to know about the platform, setup process, and how the bot works.</p>
+    <p style="font-size:14px;color:rgba(167,139,250,.6);margin-top:8px;direction:rtl">الأسئلة الشائعة — نجيب على كل أسئلتك بالعربية والإنجليزية</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container-sm">
+
+    <!-- Category: Getting Started -->
+    <div style="margin-bottom:16px">
+      <div class="section-badge" style="margin-bottom:20px">🚀 Getting Started</div>
+      <div class="faq-list">
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">Do I need any coding or technical experience?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">No prior coding experience is required. Our tutorials are specifically designed for complete beginners. We guide you through every step with clear screenshots, copy-paste commands, and explanations in plain English (and Arabic, Hebrew, French, Spanish, and German).</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">What exactly do I get after purchasing?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">You get immediate lifetime access to: the complete bot source code (Python), 10 step-by-step video-style tutorials, AI Mentor assistant, eBay API setup guide, Telegram bot setup guide, Railway deployment guide, .env template, troubleshooting guide, and email support. Everything is inside your dashboard from the moment your payment clears.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">How long does setup take for a complete beginner?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Most beginners complete the full setup in 2–4 hours on their first attempt. With the step-by-step tutorials and AI Mentor available for instant help, the process is smooth. If you already have Python and VSCode installed, you can have the bot running in under an hour.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">What operating system do I need?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">The bot works on Windows 10/11, macOS 12+, and Ubuntu/Debian Linux. All tutorials include OS-specific instructions where commands differ. Windows is the most tested platform, but the bot runs equally well on all three.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category: eBay & API -->
+    <div style="margin-bottom:16px;margin-top:44px">
+      <div class="section-badge" style="margin-bottom:20px">🔑 eBay API & Account</div>
+      <div class="faq-list">
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">Is the eBay API free to use?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Yes! The eBay Developer Program offers a free tier that allows approximately 5,000 API calls per day. With 27 keywords and typical scan cycles, this is more than sufficient for 24/7 operation. You never need to upgrade to a paid API tier.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">Will the bot get my eBay account banned?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">No. The bot uses eBay's official Browse API — not web scraping. It is explicitly allowed under eBay's Developer Program terms. The bot also includes a VERO brand filter that automatically removes restricted trademark products, keeping your account safe from intellectual property strikes.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">Do I need an existing eBay seller account?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">For the bot to work, you only need a free eBay Developer Account (separate from a seller account) to get API credentials. You don't need an active seller account just to run the bot and receive product alerts. You will of course need a seller account when you're ready to list the winning products you discover.</div>
+        </div>
+        <div class="faq-item glass" dir="rtl">
+          <button class="faq-q" aria-expanded="false">هل يحتاج البوت إلى حساب eBay مدفوع؟<span class="faq-arrow">+</span></button>
+          <div class="faq-a">لا. حساب المطور على developer.ebay.com مجاني تمامًا. تحتاج فقط إلى تسجيل حساب مطور والحصول على مفاتيح API. لا توجد رسوم من eBay على الإطلاق للاستخدام ضمن الحد المجاني.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category: Telegram -->
+    <div style="margin-bottom:16px;margin-top:44px">
+      <div class="section-badge" style="margin-bottom:20px">📱 Telegram Bot</div>
+      <div class="faq-list">
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">How do I create a Telegram bot?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Open Telegram and search for @BotFather (the official verified bot). Send /newbot, choose a name and username, and you'll receive your token in under 60 seconds. A full guide with screenshots is included in Tutorial Step 6 inside your dashboard.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">How do I get my Telegram Chat ID?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Search for @userinfobot in Telegram and send /start — it will immediately reply with your numeric Chat ID. Alternatively, you can create a private Telegram channel, add your bot as admin, and use the channel ID for receiving alerts (starts with -100...).</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">Can I send alerts to a group or channel instead of a private chat?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Yes. You can send alerts to a private Telegram group, channel, or your personal chat. Simply add your bot as an admin to the group/channel and use that chat's ID in your .env file. The product alert format works the same in all cases.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category: Deployment -->
+    <div style="margin-bottom:16px;margin-top:44px">
+      <div class="section-badge" style="margin-bottom:20px">🚂 Deployment & Uptime</div>
+      <div class="faq-list">
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">Can I run the bot 24/7 without keeping my PC on?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Yes. We include a complete Railway.app deployment guide. Railway's free tier lets you run the bot continuously in the cloud without keeping your computer on. The bot will keep scanning and sending alerts to Telegram even when you're asleep — exactly as intended.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">Is Railway.app free?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Railway offers a free tier that is sufficient for running this bot 24/7. You only need a GitHub account to get started. The deployment guide walks you through every step including setting up your environment variables securely in the Railway dashboard.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">Can I run the bot on a Raspberry Pi or VPS?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Yes. Any system running Python 3.10+ can run the bot. A Raspberry Pi, cheap VPS (Hetzner, DigitalOcean, Vultr), or free-tier cloud instance all work. The bot is designed to be lightweight with minimal CPU and memory requirements.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category: Payment -->
+    <div style="margin-bottom:16px;margin-top:44px">
+      <div class="section-badge" style="margin-bottom:20px">💳 Payment & Access</div>
+      <div class="faq-list">
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">What payment methods do you accept?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">We accept payment via PayPal. You can pay using your PayPal balance, credit card, or debit card through PayPal's secure checkout. You do not need a PayPal account — PayPal accepts guest credit card payments.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">How quickly do I get access after paying?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Dashboard access is typically activated within minutes of payment confirmation. You will receive a welcome email with login instructions at the email address associated with your PayPal payment. If you haven't received access within 2 hours, contact us at ebaysupporthunter@gmail.com.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">Are there any recurring charges or subscriptions?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">No. The $55 payment is completely one-time. There are no monthly fees, annual renewals, or hidden charges. You get lifetime access to all current content and future updates for a single payment.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">Do you offer refunds?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">All sales are final. Because this is a digital product with instant access delivery, we are unable to offer refunds after account activation. Please review our full <a href="refund.html" style="color:var(--neon)">No Refund Policy</a> before purchasing. We remain available to support you via email and AI Mentor for any technical issues.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category: Technical -->
+    <div style="margin-top:44px">
+      <div class="section-badge" style="margin-bottom:20px">🔧 Technical &amp; Troubleshooting</div>
+      <div class="faq-list">
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">The bot runs but never sends any product alerts. Why?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">The most common cause is that the scoring threshold is set too high. Temporarily set MIN_SCORE = 30 in the bot config to confirm alerts are working, then increase it to your desired level. Also verify your TELEGRAM_TOKEN and CHAT_ID are correct by testing with a simple Telegram bot message.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">I get a SyntaxError when running the bot. How do I fix it?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">This almost always means curly/smart quotes ("") have been substituted for straight quotes ("") in your code — usually from copy-pasting through a word processor or GitHub's web editor. Always copy commands directly from the platform's tutorial copy buttons. Never retype them manually. Open the .py file in VSCode and look for any highlighted syntax errors on the affected line.</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">I get 401 Unauthorized from the eBay API. What's wrong?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Your APP_ID or SECRET credential is incorrect or has extra spaces. Re-copy both from developer.ebay.com exactly as shown — use the copy button on the eBay developer portal, paste directly into your .env file with no surrounding quotes, and ensure you are using the Production environment credentials (not Sandbox).</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" aria-expanded="false">telegram.error.Unauthorized — what does this mean?<span class="faq-arrow">+</span></button>
+          <div class="faq-a">Your Telegram bot token is invalid or has been revoked. In Telegram, go to @BotFather and send /mybots — select your bot, then click "API Token" to regenerate it. Copy the new token into your .env file and restart the bot. Also confirm you have sent at least one message to your bot (or joined the channel it posts to) before running it.</div>
+        </div>
+        <div class="faq-item glass" dir="rtl">
+          <button class="faq-q" aria-expanded="false">البوت يعمل لكن لا يرسل أي منتجات<span class="faq-arrow">+</span></button>
+          <div class="faq-a">السبب الأكثر شيوعًا هو أن حد الدرجة MIN_SCORE مرتفع جدًا. قم بتخفيضه مؤقتًا إلى 30 للتأكد من أن التنبيهات تعمل، ثم ارفعه تدريجيًا. تأكد أيضًا أن TELEGRAM_TOKEN و CHAT_ID صحيحان. إذا واجهت مشكلة، اسأل مساعد الذكاء الاصطناعي في اللوحة — يجيب بالعربية.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Still have questions -->
+    <div class="glass" style="margin-top:52px;padding:36px 32px;border-radius:20px;text-align:center;background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(59,130,246,.06))">
+      <div style="font-size:42px;margin-bottom:14px">💬</div>
+      <h3 style="font-family:var(--font-d);font-weight:800;font-size:22px;margin-bottom:10px">Still have questions?</h3>
+      <p style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7">Our AI Mentor answers questions instantly inside the dashboard.<br/>Or email our team — we respond within 24 hours.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="index.html#pricing" class="btn-glow" style="padding:12px 28px">🚀 Get Access Now</a>
+        <a href="mailto:ebaysupporthunter@gmail.com" class="btn-ghost" style="padding:12px 28px">📧 Email Support</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer style="border-top:1px solid var(--border);padding:40px 24px 28px;position:relative;z-index:1">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
+    <a href="index.html" class="nav-logo" style="text-decoration:none">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">EBAY <span class="neon-text">TITAN AI</span></span>
+    </a>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:13px">
+      <a href="terms.html" style="color:var(--muted);text-decoration:none">Terms</a>
+      <a href="privacy.html" style="color:var(--muted);text-decoration:none">Privacy</a>
+      <a href="refund.html" style="color:var(--muted);text-decoration:none">Refunds</a>
+      <a href="security.html" style="color:var(--muted);text-decoration:none">Security</a>
+      <a href="mailto:ebaysupporthunter@gmail.com" style="color:var(--neon);text-decoration:none">ebaysupporthunter@gmail.com</a>
+    </div>
+    <p style="font-size:12px;color:var(--muted)">© 2025 eBay Titan AI. All rights reserved.</p>
+  </div>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+<script src="i18n.js"></script>
+<script src="device.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
